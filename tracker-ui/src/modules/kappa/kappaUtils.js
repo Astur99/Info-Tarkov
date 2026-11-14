@@ -10,7 +10,7 @@ export const getInitialTreePan = () => ({
 });
 
 export const QUEST_CARD_WIDTH = 340;
-export const QUEST_CARD_HEIGHT = 160;
+export const QUEST_CARD_HEIGHT = 176;
 export const MAX_QUESTS_PER_ROW = 6;
 const QUEST_GAP_X = 60;
 const QUEST_GAP_Y = 120;
@@ -30,6 +30,31 @@ export const getCompletionTaskRequirementIds = (task) =>
     .filter((requirement) => !taskRequirementAllowsActive(requirement))
     .map((requirement) => requirement?.task?.id)
     .filter(Boolean);
+
+// The API flag marks the quests directly required for Kappa. The quest map
+// also counts the completed quest chain needed to unlock those tasks.
+export const getKappaTaskIds = (tasks = []) => {
+  const tasksById = new Map(tasks.map((task) => [task.id, task]));
+  const kappaTaskIds = new Set(
+    tasks.filter((task) => task.kappaRequired).map((task) => task.id)
+  );
+  const pending = [...kappaTaskIds];
+
+  while (pending.length) {
+    const taskId = pending.pop();
+    const task = tasksById.get(taskId);
+    getCompletionTaskRequirementIds(task).forEach((requiredId) => {
+      if (!tasksById.has(requiredId) || kappaTaskIds.has(requiredId)) return;
+      kappaTaskIds.add(requiredId);
+      pending.push(requiredId);
+    });
+  }
+
+  return kappaTaskIds;
+};
+
+export const isKordBreachTask = (task) =>
+  /\[KORD\s+BREACH\]/i.test(task?.name || '');
 
 export const getAvailableTaskIds = (tasks, completedIds = []) => {
   const completed = new Set(completedIds);
@@ -92,7 +117,9 @@ export const buildQuestGraph = ({ tasks, currentTrader, soloKappa, soloPendiente
     });
   }
 
-  let traderTasks = tasks.filter((task) => task.trader?.name === currentTrader);
+  let traderTasks = currentTrader === 'KORD BREACH'
+    ? tasks.filter(isKordBreachTask)
+    : tasks.filter((task) => task.trader?.name === currentTrader);
 
   if (soloKappa) {
     traderTasks = traderTasks.filter((task) => task.kappaRequired);

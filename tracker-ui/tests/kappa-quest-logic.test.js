@@ -4,9 +4,11 @@ import {
   buildQuestGraph,
   getAvailableTaskIds,
   getCompletionTaskRequirementIds,
+  getKappaTaskIds,
   MAX_QUESTS_PER_ROW
 } from '../src/modules/kappa/kappaUtils.js';
 import { getQuestTraders } from '../src/modules/kappa/kappaData.js';
+import { normalizeTarkovHelpTasks } from '../src/modules/kappa/tarkovHelpNormalizer.js';
 
 const requirement = (task, status) => ({ task: { id: task }, status });
 const makeTask = (id, taskRequirements = []) => ({
@@ -63,6 +65,17 @@ test('optimizer eligibility excludes quests until every completion requirement i
   );
 });
 
+test('Kappa filtering includes completion prerequisites but skips active-only links', () => {
+  const tasks = [
+    makeTask('root'),
+    makeTask('middle', [requirement('root', ['complete'])]),
+    { ...makeTask('kappa-finish', [requirement('middle', ['complete'])]), kappaRequired: true },
+    makeTask('active-only', [requirement('kappa-finish', ['complete', 'active'])])
+  ];
+
+  assert.deepEqual([...getKappaTaskIds(tasks)].sort(), ['kappa-finish', 'middle', 'root']);
+});
+
 test('quest graph packs independent quests without splitting a connected branch', () => {
   const roots = Array.from({ length: MAX_QUESTS_PER_ROW + 3 }, (_, index) =>
     makeTask(`root-${index}`)
@@ -112,5 +125,64 @@ test('quest giver tabs retain the canonical order and include live additions', (
     { trader: { name: 'Ref' } }
   ]);
 
-  assert.deepEqual(traders, ['Prapor', 'BTR Driver', 'Ref']);
+  assert.deepEqual(traders, ['Prapor', 'Ref', 'BTR Driver']);
+});
+
+test('KORD BREACH gets a separate view while retaining each task original trader', () => {
+  const tasks = [
+    { ...makeTask('kord-prapor'), name: '[KORD BREACH] Cast the Net', trader: { name: 'Prapor' } },
+    { ...makeTask('kord-mechanic'), name: '[KORD BREACH] Reverse Gear', trader: { name: 'Mechanic' } },
+    { ...makeTask('kord-suffix'), name: 'Key to understanding [KORD BREACH]', trader: { name: 'Fence' } },
+    { ...makeTask('regular'), name: 'Debut', trader: { name: 'Prapor' } }
+  ];
+  const graph = buildQuestGraph({
+    tasks,
+    currentTrader: 'KORD BREACH',
+    soloKappa: false,
+    soloPendientes: false,
+    completadas: []
+  });
+
+  assert.deepEqual(getQuestTraders(tasks), ['Prapor', 'Fence', 'Mechanic', 'KORD BREACH']);
+  assert.deepEqual(new Set(graph.nodos.map((node) => node.id)), new Set(['kord-prapor', 'kord-mechanic', 'kord-suffix']));
+  assert.deepEqual(new Set(graph.nodos.map((node) => node.trader.name)), new Set(['Prapor', 'Mechanic', 'Fence']));
+});
+
+test('tarkov.help normalization preserves existing progress IDs and maps Kappa prerequisites', () => {
+  const legacyTasks = [
+    {
+      ...makeTask('legacy-start'),
+      name: 'Debut',
+      normalizedName: 'old-debut-slug',
+      trader: { name: 'Prapor' }
+    }
+  ];
+  const tasks = normalizeTarkovHelpTasks([
+    {
+      id: 1,
+      name: 'Debut',
+      seo_link: 'debut',
+      trader_slug: 'prapor',
+      kappa_req: false,
+      parent_quests: [],
+      mapping_quests: []
+    },
+    {
+      id: 2,
+      name: 'A Kappa quest',
+      seo_link: 'a-kappa-quest',
+      trader_slug: 'fence',
+      kappa_req: true,
+      parent_quests: [{ id: 1, name: 'Debut', trader_slug: 'prapor' }],
+      mapping_quests: []
+    }
+  ], legacyTasks);
+
+  assert.equal(tasks[0].id, 'legacy-start');
+  assert.equal(tasks[1].id, 'tarkovhelp-2');
+  assert.equal(tasks[1].trader.name, 'Fence');
+  assert.equal(tasks[1].kappaRequired, true);
+  assert.deepEqual(tasks[1].taskRequirements, [
+    { task: { id: 'legacy-start', name: 'Debut' }, status: [] }
+  ]);
 });

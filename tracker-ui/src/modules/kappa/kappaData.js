@@ -1,13 +1,16 @@
 export const TRADERS = [
   'Prapor',
   'Therapist',
+  'Fence',
   'Skier',
   'Peacekeeper',
   'Mechanic',
   'Ragman',
   'Jaeger',
-  'Fence',
-  'Lightkeeper'
+  'Lightkeeper',
+  'Ref',
+  'BTR Driver',
+  'Storyteller'
 ];
 
 export const TRADER_STYLES = {
@@ -20,8 +23,12 @@ export const TRADER_STYLES = {
   Jaeger: { color: '#7ED321', bgGradient: 'rgba(126, 211, 33, 0.06)' },
   Fence: { color: '#9013FE', bgGradient: 'rgba(144, 19, 254, 0.06)' },
   Lightkeeper: { color: '#D16E41', bgGradient: 'rgba(209, 110, 65, 0.06)' },
+  'KORD BREACH': { color: '#D8583C', bgGradient: 'rgba(216, 88, 60, 0.08)' },
   DEFAULT: { color: '#8F9F7F', bgGradient: 'rgba(143, 159, 127, 0.06)' }
 };
+
+export const isKordBreachTask = (task) =>
+  /\[KORD\s+BREACH\]/i.test(task?.name || '');
 
 // Keep the established tab order, but do not hide quests when the live
 // catalogue introduces a new quest giver (for example Ref or BTR Driver).
@@ -36,7 +43,8 @@ export const getQuestTraders = (tasks = []) => {
     ...TRADERS.filter((trader) => presentTraders.has(trader)),
     ...[...presentTraders]
       .filter((trader) => !TRADERS.includes(trader))
-      .sort((left, right) => left.localeCompare(right))
+      .sort((left, right) => left.localeCompare(right)),
+    ...(tasks.some(isKordBreachTask) ? ['KORD BREACH'] : [])
   ];
 };
 

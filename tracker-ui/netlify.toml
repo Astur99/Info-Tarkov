@@ -30,3 +30,8 @@
   from = "/api/admin-user-account"
   to = "/.netlify/functions/admin-user-account"
   status = 200
+
+[[redirects]]
+  from = "/api/tarkov-quests"
+  to = "/.netlify/functions/tarkov-quests"
+  status = 200

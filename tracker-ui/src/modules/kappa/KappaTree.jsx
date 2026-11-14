@@ -893,7 +893,7 @@ export default function KappaTree({ onViewChange, session, initialTool = 'tree' 
           position: 'relative',
           overflow: 'hidden',
           cursor: isDown ? 'grabbing' : 'grab',
-          backgroundColor: '#030303',
+          backgroundColor: '#080a08',
           touchAction: 'none'
         }}
       >
@@ -1166,9 +1166,9 @@ export default function KappaTree({ onViewChange, session, initialTool = 'tree' 
                 } ${linea.to.y}`}
                 fill="none"
                 stroke={
-                  linea.activo ? activeStyle.color : 'rgba(255,255,255,0.08)'
+                  linea.activo ? activeStyle.color : 'rgba(166,181,151,0.22)'
                 }
-                strokeWidth={linea.activo ? '3' : '2'}
+                strokeWidth={linea.activo ? '3' : '2.25'}
                 markerEnd={linea.activo ? 'url(#arrow-active)' : 'url(#arrow)'}
                 style={{
                   transition: 'stroke 0.4s, stroke-width 0.4s'
@@ -1180,6 +1180,7 @@ export default function KappaTree({ onViewChange, session, initialTool = 'tree' 
           {arbolEstructurado.nodos.map((mision) => {
             const esCompletada = completadas.includes(mision.id);
             const esCollector = mision.name?.toLowerCase() === 'collector';
+            const questTraderStyle = TRADER_STYLES[mision.trader?.name] || activeStyle;
 
             const esDesbloqueada = misionesDisponibles.has(mision.id);
 
@@ -1191,20 +1192,22 @@ export default function KappaTree({ onViewChange, session, initialTool = 'tree' 
             return (
               <div
                 key={mision.id}
+                className={`kappa-quest-node${esCompletada ? ' is-completed' : ''}${esMatchBuscador ? ' is-search-match' : ''}${mision.kappaRequired ? ' is-kappa' : ''}`}
+                data-trader={mision.trader?.name || ''}
                 style={{
                   position: 'absolute',
                   left: mision.x,
                   top: mision.y,
                   width: '340px',
-                  height: '160px',
+                  height: '176px',
                   backgroundColor: esCompletada
                     ? 'rgba(19, 72, 28, 0.75)'
                     : 'rgba(20, 20, 20, 0.85)',
                   backgroundImage: esCompletada
                     ? 'linear-gradient(180deg, rgba(26,176,21,0.18) 0%, rgba(26,176,21,0.04) 100%)'
-                    : `linear-gradient(180deg, rgba(0,0,0,0) 0%, ${activeStyle.bgGradient} 100%)`,
-                  backdropFilter: 'blur(20px)',
-                  WebkitBackdropFilter: 'blur(20px)',
+                    : `linear-gradient(145deg, rgba(24,27,24,0.98) 0%, rgba(11,13,12,0.97) 74%, ${questTraderStyle.bgGradient} 100%)`,
+                  backdropFilter: 'blur(12px)',
+                  WebkitBackdropFilter: 'blur(12px)',
                   border: esMatchBuscador
                     ? `2px solid ${activeStyle.color}`
                     : `1px solid ${
@@ -1214,8 +1217,9 @@ export default function KappaTree({ onViewChange, session, initialTool = 'tree' 
                           ? 'rgba(255,255,255,0.14)'
                           : 'rgba(255,255,255,0.06)'
                       }`,
-                  borderRadius: '12px',
-                  padding: '1.25rem',
+                  borderLeft: `3px solid ${esCompletada ? 'var(--tk-green)' : questTraderStyle.color}`,
+                  borderRadius: '9px',
+                  padding: '0.8rem 0.9rem',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
@@ -1223,65 +1227,59 @@ export default function KappaTree({ onViewChange, session, initialTool = 'tree' 
                     ? `0 0 30px ${activeStyle.color}40`
                     : esCompletada
                     ? '0 0 30px rgba(26,176,21,0.22)'
-                    : '0 10px 30px rgba(0,0,0,0.6)',
+                    : '0 12px 28px rgba(0,0,0,0.44), inset 0 1px rgba(255,255,255,0.035)',
                   transition: 'all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1)',
                   transform: esMatchBuscador ? 'scale(1.03)' : 'scale(1)',
                   opacity: 1
                 }}
               >
                 <div>
-                  <div
+                    <div
+                      className="kappa-node-meta"
                     style={{
                       display: 'flex',
                       justifyContent: 'space-between',
                       alignItems: 'center',
-                      marginBottom: '0.5rem'
+                        marginBottom: '0.4rem'
                     }}
                   >
-                    <span
-                      style={{
-                        fontSize: '0.7rem',
-                        color: 'var(--tk-green)',
-                        letterSpacing: '0.5px'
-                      }}
-                    >
-                      ID: {mision.id.substring(0, 8).toUpperCase()}...
+                    <span className="kappa-node-trader" style={{ color: questTraderStyle.color }}>
+                      {mision.trader?.name || currentTrader}
                     </span>
 
-                    <span
-                      style={{
-                        fontSize: '0.75rem',
-                        color: esCompletada
-                          ? 'var(--tk-green)'
+                    <span className="kappa-node-tags">
+                      {mision.kappaRequired && <span className="kappa-node-kappa">KAPPA</span>}
+                      <span
+                        className={`kappa-node-status${esCompletada ? ' is-completed' : esDesbloqueada ? ' is-ready' : ''}`}
+                      >
+                        {esCompletada
+                          ? t('kappa.node.completedStatus', { mode: modeLabel })
                           : esDesbloqueada
-                          ? '#8F9F7F'
-                          : '#666',
-                        fontWeight: 'bold',
-                        letterSpacing: '1px'
-                      }}
-                    >
-                      {esCompletada
-                        ? t('kappa.node.completedStatus', { mode: modeLabel })
-                        : esDesbloqueada
-                        ? t('kappa.node.availableStatus')
-                        : t('kappa.node.lockedStatus')}
+                          ? t('kappa.node.availableStatus')
+                          : t('kappa.node.lockedStatus')}
+                      </span>
                     </span>
                   </div>
 
                   <h4
+                    className="kappa-node-title"
                     style={{
-                      fontSize: '1.2rem',
-                      letterSpacing: '0.5px',
+                      fontSize: '1.12rem',
+                      letterSpacing: '0.2px',
                       margin: 0,
                       color: '#ffffff',
-                      fontWeight: '600',
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
-                      whiteSpace: 'nowrap'
+                      fontWeight: '700',
+                      lineHeight: 1.15
                     }}
                   >
                     {mision.name}
                   </h4>
+
+                  {(mision.text || mision.objectives?.[0]?.description) && (
+                    <p className="kappa-node-description">
+                      {mision.text || mision.objectives?.[0]?.description}
+                    </p>
+                  )}
 
                   {esCollector && (
                     <button

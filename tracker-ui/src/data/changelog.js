@@ -65,6 +65,13 @@ export const changelogEntries = [
           es: 'Las pestañas de Misiones se generan desde el catálogo vivo: Ref y BTR Driver ya son accesibles y los nuevos comerciantes no quedarán ocultos por una lista estática.',
           en: 'Mission tabs are generated from the live catalogue: Ref and BTR Driver are now accessible and new quest givers will not be hidden by a static list.'
         }
+      },
+      {
+        type: 'changed',
+        text: {
+          es: 'El perfil PVP de Misiones / Kappa se sincroniza con tarkov.help y presenta las cadenas completas, el filtro Kappa actualizado y una vista específica de KORD BREACH; las tarjetas muestran comerciante, estado y resumen de la tarea.',
+          en: 'The PVP Missions / Kappa profile now syncs with tarkov.help and includes the full quest chains, current Kappa filter and a dedicated KORD BREACH view; cards show the trader, status and a short task description.'
+        }
       }
     ]
   },

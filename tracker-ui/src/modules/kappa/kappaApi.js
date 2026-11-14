@@ -1,5 +1,6 @@
 import { collectorItemNames } from './kappaData';
-import { normalizeCollectorName } from './kappaUtils';
+import { getKappaTaskIds, normalizeCollectorName } from './kappaUtils';
+import { normalizeTarkovHelpTasks } from './tarkovHelpNormalizer.js';
 import { getTarkovJsonGameMode } from '../../lib/gameModePreferences.js';
 import { loadJsonItemCatalog } from '../../services/tarkovDataApi';
 
@@ -23,6 +24,7 @@ const traderNamesById = {
   '656f0f98d80a697f855d34b1': 'BTR Driver',
   '68fe15990f29ba3fdbba9d55': 'Radio Station',
   '6617beeaa9cfa777ca915b7c': 'Ref',
+  '6864e812f9fe664cb8b8e152': 'Storyteller',
   '688246518448b05efd61d461': 'Mr Kerman',
   '688246958448b05efd61d462': 'Voevoda',
   '69e0d6cc77b63940375b9173': 'Survivor'
@@ -96,9 +98,10 @@ const normalizeJsonTasks = (taskMap, translations) => {
     };
   };
 
-  return rawTasks.map((task) => ({
+  const tasks = rawTasks.map((task) => ({
     id: task.id,
     name: getTranslatedValue(translations, task.name, task.normalizedName),
+    normalizedName: task.normalizedName,
     wikiLink: task.wikiLink,
     kappaRequired: Boolean(task.kappaRequired),
     trader: normalizeTrader(task.trader),
@@ -121,6 +124,12 @@ const normalizeJsonTasks = (taskMap, translations) => {
       task: normalizeTaskReference(requirement.task)
     }))
   }));
+
+  const kappaTaskIds = getKappaTaskIds(tasks);
+  return tasks.map((task) => ({
+    ...task,
+    kappaRequired: kappaTaskIds.has(task.id)
+  }));
 };
 
 const normalizeTaskGameMode = (gameMode) => getTarkovJsonGameMode(gameMode);
@@ -136,6 +145,22 @@ const fetchJsonTasks = async (locale, gameMode) => {
 
   const tasks = normalizeJsonTasks(taskPayload.data?.tasks, translationPayload.data);
   if (!tasks.length) throw new Error('tarkov.dev JSON tasks response is empty');
+  return tasks;
+};
+
+const fetchTarkovHelpTasks = async (locale, legacyTasks) => {
+  const response = await fetch(`/api/tarkov-quests?locale=${encodeURIComponent(locale)}`, {
+    headers: { Accept: 'application/json' }
+  });
+  if (!response.ok) {
+    throw new Error(`tarkov.help quest request failed (${response.status})`);
+  }
+  const payload = await response.json();
+  const tasks = normalizeTarkovHelpTasks(payload.quests, legacyTasks, payload.locale || locale);
+  const kappaCount = tasks.filter((task) => task.kappaRequired).length;
+  if (!tasks.length || !kappaCount) {
+    throw new Error('tarkov.help returned an incomplete quest catalogue');
+  }
   return tasks;
 };
 
@@ -173,6 +198,19 @@ export const fetchKappaTaskDataset = async ({
   if (taskDatasetRequests.has(cacheKey)) return taskDatasetRequests.get(cacheKey);
 
   const request = (async () => {
+    if (mode === 'regular') {
+      const legacyTasks = await fetchJsonTasks(language, mode);
+      try {
+        return {
+          tasks: await fetchTarkovHelpTasks(language, legacyTasks),
+          source: 'tarkov.help'
+        };
+      } catch (error) {
+        console.warn('tarkov.help quest catalogue is unavailable; using tarkov.dev tasks.', error);
+        return { tasks: legacyTasks, source: 'json-fallback' };
+      }
+    }
+
     return {
       tasks: await fetchJsonTasks(language, mode),
       source: 'json'

@@ -275,6 +275,116 @@ body {
   display: none;
 }
 
+.kappa-mobile-matrix {
+  background-image:
+    radial-gradient(ellipse at 48% 36%, rgba(122, 143, 104, 0.12), transparent 55%),
+    linear-gradient(rgba(190, 205, 177, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(190, 205, 177, 0.035) 1px, transparent 1px),
+    linear-gradient(180deg, #0a0c0a 0%, #050606 100%);
+  background-size: 100% 100%, 32px 32px, 32px 32px, 100% 100%;
+}
+
+.kappa-quest-node {
+  overflow: hidden;
+  isolation: isolate;
+  font-family: 'Rajdhani', sans-serif;
+}
+
+.kappa-quest-node::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.035), transparent 48%);
+  content: '';
+  pointer-events: none;
+}
+
+.kappa-quest-node:hover {
+  z-index: 2;
+  border-color: rgba(222, 232, 210, 0.32) !important;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.58), 0 0 18px rgba(143, 159, 127, 0.1) !important;
+}
+
+.kappa-quest-node.is-search-match {
+  z-index: 3;
+}
+
+.kappa-node-meta,
+.kappa-node-tags {
+  display: flex;
+  align-items: center;
+}
+
+.kappa-node-meta {
+  justify-content: space-between;
+  min-height: 19px;
+  gap: 0.5rem;
+}
+
+.kappa-node-trader,
+.kappa-node-kappa,
+.kappa-node-status {
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.kappa-node-trader {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kappa-node-tags {
+  flex: 0 0 auto;
+  justify-content: flex-end;
+  gap: 0.35rem;
+}
+
+.kappa-node-kappa {
+  border: 1px solid rgba(224, 190, 104, 0.32);
+  border-radius: 4px;
+  background: rgba(224, 190, 104, 0.1);
+  color: #e4c578;
+  padding: 0.18rem 0.3rem;
+}
+
+.kappa-node-status {
+  color: #777e73;
+  font-size: 0.58rem;
+  letter-spacing: 0.55px;
+}
+
+.kappa-node-status.is-ready {
+  color: #a6b394;
+}
+
+.kappa-node-status.is-completed {
+  color: var(--tk-green);
+}
+
+.kappa-node-title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.kappa-node-description {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 0.38rem;
+  color: #858b82;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
 .hideout-mobile-section-toggle {
   display: none;
 }
