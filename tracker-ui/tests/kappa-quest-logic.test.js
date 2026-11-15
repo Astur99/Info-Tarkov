@@ -4,6 +4,7 @@ import {
   buildQuestGraph,
   getAvailableTaskIds,
   getCompletionTaskRequirementIds,
+  getFittedTreeTransform,
   getKappaTaskIds,
   MAX_QUESTS_PER_ROW
 } from '../src/modules/kappa/kappaUtils.js';
@@ -16,6 +17,57 @@ const makeTask = (id, taskRequirements = []) => ({
   name: id,
   trader: { name: 'Jaeger' },
   taskRequirements
+});
+
+test('initial quest tree fit centers the real graph bounds inside the usable viewport', () => {
+  const nodes = [
+    { id: 'left', x: -700, y: 100 },
+    { id: 'right', x: 520, y: 850 }
+  ];
+  const fit = getFittedTreeTransform({
+    nodes,
+    viewportWidth: 1600,
+    viewportHeight: 900,
+    reservedRight: 300,
+    padding: 40
+  });
+  const graphCenterX = (-700 + 520 + 340) / 2;
+  const graphCenterY = (100 + 850 + 176) / 2;
+
+  assert.ok(fit.zoom < 0.85);
+  assert.ok(Math.abs(fit.pan.x + graphCenterX * fit.zoom - 650) < 0.001);
+  assert.ok(Math.abs(fit.pan.y + graphCenterY * fit.zoom - 450) < 0.001);
+});
+
+test('compact quest graphs stay centered without unnecessary zooming out', () => {
+  const fit = getFittedTreeTransform({
+    nodes: [{ id: 'single', x: -170, y: 0 }],
+    viewportWidth: 1600,
+    viewportHeight: 900,
+    reservedRight: 300,
+    padding: 40
+  });
+
+  assert.equal(fit.zoom, 0.85);
+  assert.ok(Math.abs(fit.pan.x + 0 * fit.zoom - 650) < 0.001);
+  assert.ok(Math.abs(fit.pan.y + 88 * fit.zoom - 450) < 0.001);
+});
+
+test('tall quest trees open at the first row while staying horizontally centered', () => {
+  const fit = getFittedTreeTransform({
+    nodes: [
+      { id: 'first', x: -1170, y: 0 },
+      { id: 'last', x: 6030, y: 5092 }
+    ],
+    viewportWidth: 2556,
+    viewportHeight: 1012,
+    reservedRight: 330
+  });
+  const graphCenterX = (-1170 + 6370) / 2;
+
+  assert.ok(Math.abs(fit.pan.x + graphCenterX * fit.zoom - 1113) < 0.001);
+  assert.equal(fit.pan.y, 32);
+  assert.ok(fit.zoom > 0.25);
 });
 
 test('quests linked by an active requirement unlock simultaneously', () => {

@@ -20,6 +20,8 @@ import {
   QUEST_CARD_HEIGHT,
   QUEST_CARD_WIDTH,
   buildQuestGraph,
+  getFittedTreeTransform,
+  getQuestGraphBounds,
   getAvailableTaskIds,
   getCompletionTaskRequirementIds,
   getInitialTreePan,
@@ -353,11 +355,45 @@ export default function KappaTree({ onViewChange, session, initialTool = 'tree' 
       completadas
     });
   }, [completadas, currentTrader, soloKappa, soloPendientes, todasLasMisiones]);
+  const graphBounds = getQuestGraphBounds(arbolEstructurado.nodos);
+  const graphMinX = graphBounds?.minX ?? null;
+  const graphMinY = graphBounds?.minY ?? null;
+  const graphMaxX = graphBounds?.maxX ?? null;
+  const graphMaxY = graphBounds?.maxY ?? null;
 
   const misionesDisponibles = useMemo(
     () => getAvailableTaskIds(todasLasMisiones, completadas),
     [completadas, todasLasMisiones]
   );
+
+  useEffect(() => {
+    const fitGraph = () => {
+      const viewport = matrixRef.current;
+      if (!viewport || graphMinX == null) return;
+
+      const width = viewport.clientWidth;
+      const height = viewport.clientHeight;
+      const reservedRight = width >= 900 ? 330 : 0;
+      const fitted = getFittedTreeTransform({
+        bounds: {
+          minX: graphMinX,
+          minY: graphMinY,
+          maxX: graphMaxX,
+          maxY: graphMaxY
+        },
+        viewportWidth: width,
+        viewportHeight: height,
+        reservedRight
+      });
+
+      setZoom(fitted.zoom);
+      setPan(fitted.pan);
+    };
+
+    fitGraph();
+    window.addEventListener('resize', fitGraph);
+    return () => window.removeEventListener('resize', fitGraph);
+  }, [currentTrader, graphMinX, graphMinY, graphMaxX, graphMaxY, modoJuego, soloKappa, soloPendientes]);
 
   useEffect(() => {
     let animationFrame = null;
@@ -370,8 +406,12 @@ export default function KappaTree({ onViewChange, session, initialTool = 'tree' 
       );
 
       if (nodoMatch) {
-        const centroPantallaX = window.innerWidth / 2;
-        const centroPantallaY = window.innerHeight / 2;
+        const viewport = matrixRef.current;
+        const width = viewport?.clientWidth || window.innerWidth;
+        const height = viewport?.clientHeight || window.innerHeight;
+        const reservedRight = width >= 900 ? 330 : 0;
+        const centroPantallaX = (width - reservedRight) / 2;
+        const centroPantallaY = height / 2;
 
         animationFrame = window.requestAnimationFrame(() => {
           setPan({
@@ -817,7 +857,6 @@ export default function KappaTree({ onViewChange, session, initialTool = 'tree' 
             value={currentTrader}
             onChange={(event) => {
               setCurrentTrader(event.target.value);
-              setPan(getInitialTreePan());
             }}
           >
             {questTraders.map((tName) => (
@@ -847,7 +886,6 @@ export default function KappaTree({ onViewChange, session, initialTool = 'tree' 
                 key={tName}
                 onClick={() => {
                   setCurrentTrader(tName);
-                  setPan(getInitialTreePan());
                 }}
                 style={{
                   backgroundColor: esActivo

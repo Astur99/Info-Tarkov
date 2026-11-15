@@ -11,6 +11,59 @@ export const getInitialTreePan = () => ({
 
 export const QUEST_CARD_WIDTH = 340;
 export const QUEST_CARD_HEIGHT = 176;
+export const getQuestGraphBounds = (nodes = []) => {
+  if (!nodes.length) return null;
+
+  return {
+    minX: Math.min(...nodes.map((node) => node.x)),
+    minY: Math.min(...nodes.map((node) => node.y)),
+    maxX: Math.max(...nodes.map((node) => node.x + QUEST_CARD_WIDTH)),
+    maxY: Math.max(...nodes.map((node) => node.y + QUEST_CARD_HEIGHT))
+  };
+};
+
+export const getFittedTreeTransform = ({
+  nodes = [],
+  bounds: providedBounds = null,
+  viewportWidth = 0,
+  viewportHeight = 0,
+  reservedRight = 0,
+  padding = 32,
+  minZoom = 0.25,
+  maxZoom = 0.85
+} = {}) => {
+  const bounds = providedBounds || getQuestGraphBounds(nodes);
+  if (!bounds || viewportWidth <= 0 || viewportHeight <= 0) {
+    return {
+      zoom: maxZoom,
+      pan: { x: viewportWidth / 2, y: viewportHeight / 2 }
+    };
+  }
+
+  const { minX, minY, maxX, maxY } = bounds;
+  const graphWidth = Math.max(1, maxX - minX);
+  const graphHeight = Math.max(1, maxY - minY);
+  const availableWidth = Math.max(1, viewportWidth - reservedRight - padding * 2);
+  const availableHeight = Math.max(1, viewportHeight - padding * 2);
+  const zoom = Math.max(minZoom, Math.min(maxZoom, availableWidth / graphWidth));
+  const graphCenterX = (minX + maxX) / 2;
+  const graphCenterY = (minY + maxY) / 2;
+  const viewCenterX = padding + availableWidth / 2;
+  const fitsVertically = graphHeight * zoom <= availableHeight;
+  const viewCenterY = fitsVertically
+    ? padding + availableHeight / 2
+    : padding;
+  const graphFocusY = fitsVertically ? graphCenterY : minY;
+
+  return {
+    zoom,
+    pan: {
+      x: viewCenterX - graphCenterX * zoom,
+      y: viewCenterY - graphFocusY * zoom
+    }
+  };
+};
+
 export const MAX_QUESTS_PER_ROW = 6;
 const QUEST_GAP_X = 60;
 const QUEST_GAP_Y = 120;
