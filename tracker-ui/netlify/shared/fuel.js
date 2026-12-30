@@ -1,5 +1,5 @@
 const source = 'https://www.escapefromtarkov.com/site/api/v1/counter/untar-control';
-let pending;
+
 
 export function parseLiters(template) {
   const counters = template.match(/<div\s+class=["']counter["']\s*>[\s\S]*?<\/div>/gi);
@@ -26,26 +26,9 @@ export function validateReading(data, now = Date.now()) {
   return { liters: data.liters, checkedAt: data.checkedAt };
 }
 
-async function latestReading(context) {
-  if (!context) return readCounter();
-  const response = await context.next();
-  if (!response.ok) throw new Error('HTTP ' + response.status);
-  const { template } = await response.json();
-  return validateReading({ liters: parseLiters(template), checkedAt: Date.now() });
-}
 
-export default async function fuel(request, context) {
-  if (request.method !== 'GET') return new Response(null, { status: 405, headers: { Allow: 'GET' } });
-  try {
-    pending ??= latestReading(context).finally(() => { pending = undefined; });
-    return Response.json(await pending, { headers: {
-      'Cache-Control': 'no-store',
-      'Netlify-CDN-Cache-Control': 'public, s-maxage=30'
-    } });
-  } catch (error) {
-    const upstream = /^HTTP [0-9]{3}$/.test(error.message) ? error.message : error.name;
-    return Response.json({ error: 'Counter unavailable', upstream }, { status: 502, headers: { 'Cache-Control': 'no-store' } });
-  }
+export async function refresh(store, read = readCounter) {
+  const reading = validateReading(await read());
+  await store.setJSON('latest', reading);
+  return reading;
 }
-
-export const config = { path: '/api/untar-fuel', cache: 'manual' };

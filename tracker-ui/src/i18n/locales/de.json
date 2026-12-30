@@ -31,7 +31,7 @@
     "counter": "Offizieller Zähler",
     "checked": "Letzte Abfrage",
     "fuelLoading": "Abruf läuft…",
-    "fuelError": "Aktualisierung fehlgeschlagen",
+    "fuelError": "Gespeicherter Stand · Offizieller Zähler nicht erreichbar",
     "seasonal": "Saison-PvP",
     "character": "Dein Saison-PMC",
     "start": "Im zeitlich begrenzten PvP-Modus starten alle bei null. Der Saisoncharakter ist unabhängig vom normalen PMC.",

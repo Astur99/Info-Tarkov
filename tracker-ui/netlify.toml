@@ -2,12 +2,6 @@
   directory = "netlify/functions"
 
 [[redirects]]
-  from = "/api/untar-fuel"
-  to = "https://www.escapefromtarkov.com/site/api/v1/counter/untar-control"
-  status = 200
-  force = true
-
-[[redirects]]
   from = "/api/pmc-profile"
   to = "/.netlify/functions/pmc-profile"
   status = 200

@@ -31,7 +31,7 @@
     "counter": "Voir le compteur officiel",
     "checked": "Dernière vérification",
     "fuelLoading": "Chargement…",
-    "fuelError": "Échec de la mise à jour",
+    "fuelError": "Relevé enregistré · Compteur officiel indisponible",
     "seasonal": "JcJ saisonnier",
     "character": "Votre PMC saisonnier",
     "start": "Dans ce mode JcJ temporaire, tout le monde repart de zéro avec un personnage distinct du PMC habituel.",

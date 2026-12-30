@@ -122,7 +122,7 @@ function FuelCounter() {
             !Number.isFinite(new Date(data.checkedAt).getTime())) throw new Error('Invalid reading');
         if (active) {
           setReading(previous => previous?.checkedAt > data.checkedAt ? previous : data);
-          setFailed(Date.now() - data.checkedAt > 15 * 60000);
+          setFailed(data.archived || Date.now() - data.checkedAt > 15 * 60000);
         }
       } catch {
         if (active) {

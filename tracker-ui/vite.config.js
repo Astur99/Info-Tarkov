@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import sitemap from 'vite-plugin-sitemap'
-import fuel from './netlify/edge-functions/untar-fuel.js'
+import fuel from './netlify/functions/untar-fuel.js'
 import { Buffer } from 'node:buffer'
 import { handler as imageProxyHandler } from './netlify/functions/image-proxy.js'
 import { handler as pmcProfileHandler } from './netlify/functions/pmc-profile.js'

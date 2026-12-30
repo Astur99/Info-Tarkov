@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseLiters, validateReading } from '../netlify/edge-functions/untar-fuel.js';
+import { parseLiters, validateReading, refresh } from '../netlify/shared/fuel.js';
 
 test('reads only the fuel total, including the official decorative arrows', () => {
   const markup = '<div class="counter"><span>></span>1 596 100<span><</span></div>';
@@ -17,4 +17,13 @@ test('preserves the source timestamp and rejects invalid stored readings', () =>
   assert.throws(() => validateReading({ ...reading, liters: -1 }));
   assert.throws(() => validateReading(reading, reading.checkedAt - 90000));
   assert.throws(() => validateReading({ liters: 10 }));
+});
+
+test('failed upstream refresh leaves the previous reading intact', async () => {
+  const store = { setJSON(key, value) { this[key] = value; } };
+  const sample = { liters: 100, checkedAt: Date.now() };
+  await refresh(store, async () => sample);
+  await assert.rejects(refresh(store, async () => { throw Error('HTTP 403'); }));
+  await assert.rejects(refresh(store, async () => ({ liters: -1 })));
+  assert.deepEqual(store.latest, sample);
 });

@@ -31,7 +31,7 @@
     "counter": "Ver contador oficial",
     "checked": "Última consulta",
     "fuelLoading": "Consultando litros…",
-    "fuelError": "No se pudo actualizar",
+    "fuelError": "Dato guardado · Sin conexión al contador oficial",
     "seasonal": "PvP estacional",
     "character": "Tu PMC de temporada",
     "start": "En este modo PvP por tiempo limitado, todos empiezan de cero con un personaje independiente del PMC habitual.",

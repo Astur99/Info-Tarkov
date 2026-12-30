@@ -31,7 +31,7 @@
     "counter": "View official counter",
     "checked": "Last checked",
     "fuelLoading": "Checking fuel…",
-    "fuelError": "Update failed",
+    "fuelError": "Saved reading · Official counter unavailable",
     "seasonal": "Seasonal PvP",
     "character": "Your seasonal PMC",
     "start": "In this limited-time PvP mode, everyone starts from scratch with a character separate from their regular PMC.",
