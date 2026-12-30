@@ -1,0 +1,42 @@
+name: UNTAR fuel reading
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/untar-fuel.yml', 'tracker-ui/netlify/edge-functions/untar-fuel.js']
+  schedule:
+    - cron: '3-58/5 * * * *'
+permissions:
+  contents: write
+concurrency: untar-fuel
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate the official reading
+        run: |
+          node --input-type=module <<'JS'
+          import fuel from './tracker-ui/netlify/edge-functions/untar-fuel.js';
+          import { writeFileSync } from 'node:fs';
+          const result = await fuel({method: 'GET'});
+          const data = await result.json();
+          if (!result.ok) throw Error(data.upstream);
+          console.log(data);
+          writeFileSync('/tmp/reading.json', JSON.stringify(data));
+          JS
+      - name: Publish only the validated reading on the data branch
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git ls-remote --exit-code origin refs/heads/untar-fuel-data; then
+            git fetch --depth=1 origin untar-fuel-data
+            git switch -c untar-fuel-data FETCH_HEAD
+          else
+            git switch --orphan untar-fuel-data
+          fi
+          cp /tmp/reading.json reading.json
+          git add reading.json
+          git commit -m "Update UNTAR fuel [skip ci]"
+          git push origin HEAD:refs/heads/untar-fuel-data
