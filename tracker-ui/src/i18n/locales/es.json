@@ -172,6 +172,7 @@
     }
   },
   "seasonPerks": {
+    "archive": "Temporadas anteriores",
     "overview": "PRESENTACIÓN",
     "back": "VOLVER AL MENÚ",
     "eyebrow": "CENTRO DE OPERACIONES ESTACIONAL",

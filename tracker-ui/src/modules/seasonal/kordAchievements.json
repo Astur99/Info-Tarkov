@@ -1,0 +1,57 @@
+[
+  {
+    "name": "Believer",
+    "description": "Reach level 30 with a seasonal character",
+    "slug": "believer"
+  },
+  {
+    "name": "Top Secret",
+    "description": "Have every type of TerraGroup documentation in your inventory, excluding Classified Documents",
+    "slug": "top-secret"
+  },
+  {
+    "name": "Imposter",
+    "description": "Eliminate 100 Black Division operatives while using their own equipment",
+    "slug": "imposter"
+  },
+  {
+    "name": "Don't Need Any Help",
+    "description": "Reach level 30 with a seasonal character without selecting any Personal Positive modifiers",
+    "slug": "dont-need-any-help"
+  },
+  {
+    "name": "I Had a Plan",
+    "description": "Reach level 30 with a seasonal character after selecting 10 Personal Negative modifiers",
+    "slug": "i-had-a-plan"
+  },
+  {
+    "name": "One Is Good, Two is Better",
+    "description": "Obtain Secure container Kappa by selecting the Kappa Protocol modifier",
+    "slug": "one-is-good-two-is-better"
+  },
+  {
+    "name": "Genetic Lottery",
+    "description": "Reach level 30 with a seasonal character after selecting the following modifiers: Hemophilia, Osteoporosis, Polydipsia, Allergic, and Third Leg",
+    "slug": "genetic-lottery"
+  },
+  {
+    "name": "We Have Hardcore at Home",
+    "description": "Obtain Secure container Kappa after selecting the Broken Secure Container and No Flea Market modifiers",
+    "slug": "we-have-hardcore-at-home"
+  },
+  {
+    "name": "You Call That a Challenge?",
+    "description": "Complete every Survival Path task after selecting any 5 of the following modifiers: Marathon Runner, Youth, Hercules, Thrombophilia, Hypodipsia, Polyphagia, Strurdy Bones, and Prodigy",
+    "slug": "you-call-that-a-challenge"
+  },
+  {
+    "name": "Entrepreneur Born in Heaven",
+    "description": "Have 500 million RUB, 1 million EUR, and 1 million USD at the same time after selecting the Street Tax modifier",
+    "slug": "entrepreneur-born-in-heaven"
+  },
+  {
+    "name": "Profit Over Principles",
+    "description": "Complete Fence's task line in Season 1 KORD BREACH and hand over the laptop from the unknown facility to either Mechanic or Fence",
+    "slug": "profit-over-principles"
+  }
+]

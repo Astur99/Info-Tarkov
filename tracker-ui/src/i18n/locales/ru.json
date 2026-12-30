@@ -172,6 +172,7 @@
     }
   },
   "seasonPerks": {
+    "archive": "Прошлые сезоны",
     "overview": "ОБЗОР",
     "back": "В МЕНЮ",
     "eyebrow": "ШТАБ СЕЗОНА",

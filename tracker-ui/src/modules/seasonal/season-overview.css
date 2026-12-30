@@ -261,3 +261,39 @@
 .untar-goals th, .untar-goals td { text-align: left; padding: .45rem .25rem; border-top: var(--untar-rule); }
 .untar-goals .next { background: #83caff14; color: var(--untar-blue); }
 @media (max-width: 540px) { .untar-goals table { font-size: .8rem; } }
+
+.season-return, .season-entry { color: var(--untar-blue); text-decoration: none; font-weight: 700; }
+.season-return:hover { text-decoration: underline; }
+.season-entry {
+  display: flex;
+  align-items: center;
+  gap: clamp(.8rem, 3vw, 2rem);
+  margin-top: 1.5rem;
+  padding-right: 1rem;
+  border: var(--untar-rule);
+  border-radius: 7px;
+  overflow: hidden;
+  background: #101e28;
+  font-size: .75rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.season-entry:hover, .season-entry:focus-visible { border-color: var(--untar-blue); background: #192f40; }
+.season-entry img { width: 30%; height: clamp(110px, 16vw, 180px); object-fit: cover; }
+.season-entry strong { display: block; margin-top: .5rem; font-size: clamp(1rem, 3vw, 2rem); color: #fff; }
+.season-entry b { margin-left: auto; font-size: 1.6rem; }
+
+.kord-page .kord-header__actions .season-archive-button {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  color: #b6d2e7;
+  background: #0a1620e6;
+  border-color: #82caff42;
+  letter-spacing: .06em;
+}
+.kord-page .kord-header__actions .season-archive-button:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  color: #fff;
+  border-color: var(--untar-blue);
+  background: #18374e;
+}

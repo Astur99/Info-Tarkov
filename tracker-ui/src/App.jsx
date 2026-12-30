@@ -200,7 +200,8 @@ function AppShell() {
       <Route path="/quest-optimizer" element={<LazyView><KappaTree onViewChange={navigateToView} session={session} userRole={userRole} initialTool="optimizer" /></LazyView>} />
       <Route path="/pmc-profile" element={<LazyView><PmcProfileModule onViewChange={navigateToView} session={session} userProfile={userProfile} /></LazyView>} />
       <Route path="/achievements" element={<LazyView><AchievementsModule onViewChange={navigateToView} /></LazyView>} />
-      {ENABLE_SEASONAL_MODULE && <Route path="/kord-breach" element={<Navigate to="/untar-control" replace />} />}
+      {ENABLE_SEASONAL_MODULE && <Route path="/kord-breach" element={<Navigate to="/untar-control/kord-breach" replace />} />}
+      {ENABLE_SEASONAL_MODULE && <Route path="/untar-control/kord-breach" element={<LazyView><SeasonalModule archive onViewChange={navigateToView} /></LazyView>} />}
       {ENABLE_SEASONAL_MODULE && <Route path="/untar-control" element={<LazyView><SeasonalModule onViewChange={navigateToView} /></LazyView>} />}
       <Route path="/trouble" element={<LazyView><TroubleshootingView onViewChange={navigateToView} /></LazyView>} />
       <Route path="/server-status" element={<LazyView><ServerStatus onViewChange={navigateToView} /></LazyView>} />

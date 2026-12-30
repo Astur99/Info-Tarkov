@@ -3,38 +3,12 @@ import { useTranslation } from 'react-i18next';
 import { loadSeasonalIntel } from './seasonalApi';
 import UntarAchievements from './UntarAchievements';
 import SeasonOverview from './SeasonOverview';
-import {
-  BATTLE_PASS_DOCUMENTS,
-  BATTLE_PASS_PAGES,
-  BATTLE_PASS_REWARDS,
-  BATTLE_PASS_SEARCH_TAGS,
-  calculateModifierBalance,
-  getBattlePassProgressRequirements,
-  getBattlePassRewardTags,
-  GLOBAL_MODIFIERS,
-  PERSONAL_MODIFIERS,
-  searchBattlePassRewards,
-  SEASON
-} from './seasonalData';
+import { Link } from 'react-router-dom';
+import * as untar from './seasonalData';
+import * as kord from './kordData';
+import achievements from './kordAchievements.json';
 import './kord-breach.css';
 import './season-overview.css';
-
-const BUILD_STORAGE_KEY = 'info_tarkov_untar_control_modifier_build';
-const DOCUMENT_STORAGE_KEY = 'info_tarkov_untar_control_documents';
-const REWARD_STORAGE_KEY = 'info_tarkov_untar_control_claimed_rewards';
-const WISHLIST_STORAGE_KEY = 'info_tarkov_untar_control_reward_wishlist';
-
-const SPANISH_DOCUMENT_NAMES = {
-  '6aede7f459cabf487f9259ad': 'Expedientes de personal PMC',
-  '6aede7f3179ad57c2e08dc67': 'Documentos financieros',
-  '6aede7f52510c33996f99bd6': 'Documentación de proyecto',
-  '6aede7f6c40bc141ae6e05f8': 'Planos y documentación técnica',
-  '6aede7f7493dd60fdd6aec84': 'Documentación de pruebas',
-  '6aede7f80d6d8715ffecbd7d': 'Documentación de usuario',
-  '6aede7f95a386fe500765966': 'Documentos médicos',
-  '6aede7fa93dc8cb89cdfb5df': 'Documentación técnica',
-  '6a3183258f113efdb7093622': 'Documentos clasificados'
-};
 
 const COPY = {
   es: {
@@ -150,13 +124,63 @@ const readStoredList = (key) => {
   }
 };
 
-export default function SeasonalModule({ onViewChange }) {
+export default function SeasonalModule({ onViewChange, archive = false }) {
+  return <SeasonView key={archive ? kord.SEASON.id : untar.SEASON.id} archive={archive} onViewChange={onViewChange} />;
+}
+
+function SeasonView({ onViewChange, archive }) {
+  const {
+    BATTLE_PASS_DOCUMENTS,
+    BATTLE_PASS_PAGES,
+    BATTLE_PASS_REWARDS,
+    BATTLE_PASS_SEARCH_TAGS,
+    calculateModifierBalance,
+    getBattlePassProgressRequirements,
+    getBattlePassRewardTags,
+    GLOBAL_MODIFIERS,
+    PERSONAL_MODIFIERS,
+    searchBattlePassRewards,
+    SEASON
+  } = archive ? kord : untar;
+  const prefix = 'info_tarkov_' + SEASON.id.replaceAll('-', '_');
+  const BUILD_STORAGE_KEY = prefix + '_modifier_build';
+  const DOCUMENT_STORAGE_KEY = prefix + '_documents';
+  const REWARD_STORAGE_KEY = prefix + '_claimed_rewards';
+  const WISHLIST_STORAGE_KEY = prefix + '_reward_wishlist';
+
+  const SPANISH_DOCUMENT_NAMES = {
+    '6a317b9692cfdcddcb02a58e': 'Expedientes de personal PMC',
+    '6a31807f17005505b70d5827': 'Documentos financieros',
+    '6a3181f178450ec91c0ea1aa': 'Documentación de proyecto',
+    '6a31824878450ec91c0ea1ae': 'Planos y documentación técnica',
+    '6a31828557705071410ca00e': 'Documentación de pruebas',
+    '6a3182b72fd891345e047eef': 'Documentación de usuario',
+    '6a3182dc6cd8de21cf0a3a7d': 'Documentos médicos',
+    '6a31830dde69ceafd805afa0': 'Documentación técnica',
+    '6aede7f459cabf487f9259ad': 'Expedientes de personal PMC',
+    '6aede7f3179ad57c2e08dc67': 'Documentos financieros',
+    '6aede7f52510c33996f99bd6': 'Documentación de proyecto',
+    '6aede7f6c40bc141ae6e05f8': 'Planos y documentación técnica',
+    '6aede7f7493dd60fdd6aec84': 'Documentación de pruebas',
+    '6aede7f80d6d8715ffecbd7d': 'Documentación de usuario',
+    '6aede7f95a386fe500765966': 'Documentos médicos',
+    '6aede7fa93dc8cb89cdfb5df': 'Documentación técnica',
+    '6a3183258f113efdb7093622': 'Documentos clasificados'
+  };
   const { i18n, t } = useTranslation();
   const language = String(i18n.resolvedLanguage || i18n.language || 'en').split('-')[0];
-  const copy = COPY[language] || COPY.en;
-  const [activeTab, setActiveTab] = useState('overview');
+  const base = COPY[language] || COPY.en;
+  const copy = archive ? {
+    ...base,
+    battlePassTitle: base.battlePassTitle.replace('UNTAR CONTROL', SEASON.name),
+    battlePassBody: base.battlePassBody.replace('11', BATTLE_PASS_PAGES.length),
+    sharedProgress: language === 'es'
+      ? 'Se suman las recompensas hasta la última elegida y se descuentan las reclamadas.'
+      : 'Includes all rewards through the last selection, excluding claimed rewards.'
+  } : base;
+  const [activeTab, setActiveTab] = useState(archive ? 'battle-pass' : 'overview');
   const isOverview = activeTab === 'overview';
-  const needsIntel = activeTab === 'battle-pass';
+  const needsIntel = !archive && activeTab === 'battle-pass';
   const [intel, setIntel] = useState(null);
   const [intelError, setIntelError] = useState('');
   const [selectedModifiers, setSelectedModifiers] = useState(() => readStoredList(BUILD_STORAGE_KEY));
@@ -197,7 +221,7 @@ export default function SeasonalModule({ onViewChange }) {
   const wishlistSet = useMemo(() => new Set(wishlistRewards), [wishlistRewards]);
   const balance = useMemo(
     () => calculateModifierBalance(selectedModifiers),
-    [selectedModifiers]
+    [selectedModifiers, calculateModifierBalance]
   );
 
   const documents = intel?.documents || BATTLE_PASS_DOCUMENTS;
@@ -223,26 +247,26 @@ export default function SeasonalModule({ onViewChange }) {
   }, [selectedBattlePassPage]);
   const searchResults = useMemo(
     () => searchBattlePassRewards({ query: battlePassQuery, tag: battlePassTag }),
-    [battlePassQuery, battlePassTag]
+    [battlePassQuery, battlePassTag, searchBattlePassRewards]
   );
   const searchActive = Boolean(battlePassQuery.trim()) || battlePassTag !== 'all';
   const selectedReward = useMemo(
     () => BATTLE_PASS_REWARDS.find((reward) => reward.id === selectedRewardId) || null,
-    [selectedRewardId]
+    [selectedRewardId, BATTLE_PASS_REWARDS]
   );
   const selectedRewardProgress = useMemo(
     () => getBattlePassProgressRequirements(selectedReward ? [selectedReward.id] : [], claimedSet),
-    [selectedReward, claimedSet]
+    [selectedReward, claimedSet, getBattlePassProgressRequirements]
   );
   const wishlistProgress = useMemo(
     () => getBattlePassProgressRequirements(wishlistRewards, claimedSet),
-    [wishlistRewards, claimedSet]
+    [wishlistRewards, claimedSet, getBattlePassProgressRequirements]
   );
   const wishlistItems = useMemo(
     () => BATTLE_PASS_REWARDS.filter((reward) => wishlistSet.has(reward.id)),
-    [wishlistSet]
+    [wishlistSet, BATTLE_PASS_REWARDS]
   );
-  const tabs = ['overview', 'modifiers', 'battle-pass', 'maps', 'achievements'];
+  const tabs = archive ? ['battle-pass', 'modifiers', 'achievements'] : ['overview', 'modifiers', 'battle-pass', 'maps', 'achievements'];
 
   const toggleStoredItem = (id, values, setter, storageKey) => {
     const next = values.includes(id) ? values.filter((value) => value !== id) : [...values, id];
@@ -320,13 +344,14 @@ export default function SeasonalModule({ onViewChange }) {
             </>
           ) : (
             <>
-              <span className="kord-eyebrow">{t('seasonPerks.eyebrow')} · {t('home.modules.untarControl.badge')}</span>
+              <span className="kord-eyebrow">{t('seasonPerks.eyebrow')} · {archive ? t('seasonPerks.archive') : t('home.modules.untarControl.badge')}</span>
               <h1>{SEASON.name}</h1>
               {activeTab === 'modifiers' && <p>{t('seasonPerks.subtitle')}</p>}
             </>
           )}
         </div>
         <div className="kord-header__actions">
+          {archive && <Link className="season-return" to="/untar-control">← UNTAR CONTROL</Link>}
           {needsIntel && !intelError && (
             <span className={`kord-source${intel?.source === 'stale-cache' ? ' is-cached' : ''}`}>
               <i />
@@ -334,6 +359,16 @@ export default function SeasonalModule({ onViewChange }) {
             </span>
           )}
           <button type="button" onClick={() => onViewChange('home')}>{t('seasonPerks.back')}</button>
+          {!archive && (
+            <button type="button" className="season-archive-button"
+              aria-pressed={activeTab === 'archive'}
+              onClick={() => setActiveTab('archive')}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                <path d="M3 4h18v5H3zM5 9v11h14V9M9 13h6" />
+              </svg>
+              {t('seasonPerks.archive')}
+            </button>
+          )}
         </div>
       </header>
 
@@ -350,6 +385,17 @@ export default function SeasonalModule({ onViewChange }) {
           </button>
         ))}
       </nav>
+
+      {activeTab === 'archive' && (
+        <section className="kord-section">
+          <SectionHeading eyebrow={t('seasonOverview.archive')} title={t('seasonPerks.archive')} body={t('seasonOverview.kord')} />
+          <Link className="season-entry" to="/untar-control/kord-breach">
+            <img src="/images/kord-breach/battle-pass/season-one-background.webp" alt="" />
+            <span>01 / {t('seasonPerks.battle-pass')}<strong>{kord.SEASON.name}</strong></span>
+            <b aria-hidden="true">→</b>
+          </Link>
+        </section>
+      )}
 
       {isOverview && <SeasonOverview onConfigure={() => setActiveTab('modifiers')} />}
 
@@ -402,7 +448,7 @@ export default function SeasonalModule({ onViewChange }) {
 
           <a
             className="kord-wiki-attribution"
-            href={SEASON.source}
+            href={SEASON.source || "https://escapefromtarkov.fandom.com/wiki/Seasons"}
             target="_blank"
             rel="noreferrer"
           >
@@ -413,7 +459,7 @@ export default function SeasonalModule({ onViewChange }) {
 
       {activeTab === 'battle-pass' && (
         <section className="kord-section">
-          <SectionHeading eyebrow="SEASON 02 · UNTAR CONTROL" title={copy.battlePassTitle} body={copy.battlePassBody} />
+          <SectionHeading eyebrow={SEASON.name} title={copy.battlePassTitle} body={copy.battlePassBody} />
 
           <div className="kord-pass-stats">
             <article><span>{copy.rewards}</span><strong>{rewardCount}</strong></article>
@@ -421,7 +467,7 @@ export default function SeasonalModule({ onViewChange }) {
             <article><span>{copy.claimedRewards}</span><strong>{claimedSet.size}/{rewardCount}</strong></article>
           </div>
 
-          <p className="untar-pass-note">{t('seasonGuide.note')} <a href="https://tarkovkit.com/en/seasons/untar-control/battle-pass" target="_blank" rel="noreferrer">TarkovKit ↗</a> · © Battlestate Games</p>
+          {!archive && <p className="untar-pass-note">{t('seasonGuide.note')} <a href="https://tarkovkit.com/en/seasons/untar-control/battle-pass" target="_blank" rel="noreferrer">TarkovKit ↗</a> · © Battlestate Games</p>}
           <section className="kord-pass-search" aria-label={copy.searchResults}>
             <input
               type="search"
@@ -538,7 +584,7 @@ export default function SeasonalModule({ onViewChange }) {
             ))}
           </nav>
 
-          {selectedPage > 1 && <p className="untar-pass-note">{t('seasonGuide.unlock', {
+          {!archive && selectedPage > 1 && <p className="untar-pass-note">{t('seasonGuide.unlock', {
             page: selectedPage - 1, needed: selectedBattlePassPage.required,
             claimed: BATTLE_PASS_PAGES[selectedPage - 2].rewards.filter(r => claimedSet.has(r.id)).length
           })}</p>}
@@ -705,7 +751,22 @@ export default function SeasonalModule({ onViewChange }) {
         </section>
       )}
 
-      {activeTab === 'achievements' && (
+      {archive && activeTab === 'achievements' && (
+        <section className="kord-section">
+          <div className="kord-achievement-grid">
+            {achievements.map(item => (
+              <article key={item.slug} className="kord-achievement">
+                <div className="kord-achievement__icon"><img src={'/images/achievements/seasonal/' + item.slug + '.webp'} alt="" /></div>
+                <h3>{item.name}</h3>
+                <p>{item.description}</p>
+              </article>
+            ))}
+          </div>
+          <a className="season-return" href="https://escapefromtarkov.fandom.com/wiki/Achievements">Tarkov Wiki · CC BY-NC-SA ↗</a>
+        </section>
+      )}
+
+      {!archive && activeTab === 'achievements' && (
         <UntarAchievements selected={selectedSet} configure={() => setActiveTab('modifiers')} />
       )}
 

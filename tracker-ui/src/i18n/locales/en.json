@@ -172,6 +172,7 @@
     }
   },
   "seasonPerks": {
+    "archive": "Previous seasons",
     "overview": "OVERVIEW",
     "back": "BACK TO MENU",
     "eyebrow": "SEASONAL OPERATIONS CENTER",
