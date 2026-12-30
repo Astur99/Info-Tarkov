@@ -37,7 +37,7 @@ export default async function fuel(request, context) {
     const reading = data ? validateReading(data) : { ...snapshot, archived: true };
     return Response.json(reading, { headers: {
       'Cache-Control': 'no-store',
-      'Netlify-CDN-Cache-Control': 'public, durable, s-maxage=60'
+      'Netlify-CDN-Cache-Control': 'public, durable, s-maxage=10'
     } });
   } catch {
     return Response.json({ error: 'Reading unavailable' }, { status: 503 });
