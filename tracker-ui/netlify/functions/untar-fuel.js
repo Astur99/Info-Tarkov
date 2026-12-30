@@ -13,8 +13,8 @@ export function parseLiters(template) {
 }
 
 async function readCounter() {
-  const response = await fetch(source, { signal: AbortSignal.timeout(8000) });
-  if (!response.ok) throw new Error('Counter unavailable');
+  const response = await fetch(source, { headers: { Accept: 'application/json', 'User-Agent': 'InfoTarkov/1.7 (+https://infotarkov.com)' }, signal: AbortSignal.timeout(8000) });
+  if (!response.ok) throw new Error('HTTP ' + response.status);
   const { template } = await response.json();
   return { liters: parseLiters(template), checkedAt: Date.now() };
 }
@@ -27,8 +27,9 @@ export default async function fuel(request) {
       'Cache-Control': 'no-store',
       'Netlify-CDN-Cache-Control': 'public, durable, s-maxage=15'
     } });
-  } catch {
-    return Response.json({ error: 'Counter unavailable' }, { status: 502, headers: { 'Cache-Control': 'no-store' } });
+  } catch (error) {
+    const upstream = /^HTTP [0-9]{3}$/.test(error.message) ? error.message : error.name;
+    return Response.json({ error: 'Counter unavailable', upstream }, { status: 502, headers: { 'Cache-Control': 'no-store' } });
   }
 }
 

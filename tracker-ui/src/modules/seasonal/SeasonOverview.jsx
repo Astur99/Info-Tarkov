@@ -99,6 +99,8 @@ function RewardGallery() {
   );
 }
 
+const fuelSnapshot = {"liters":1598987,"checkedAt":1798617587349};
+
 function FuelCounter() {
   const { t, i18n } = useTranslation(undefined, { keyPrefix: 'seasonOverview' });
   const [reading, setReading] = useState(null);
@@ -123,7 +125,10 @@ function FuelCounter() {
           setFailed(false);
         }
       } catch {
-        if (active) setFailed(true);
+        if (active) {
+          setFailed(true);
+          setReading(previous => previous ?? fuelSnapshot);
+        }
       } finally {
         busy = false;
       }
@@ -144,7 +149,7 @@ function FuelCounter() {
       {reading && (
         <>
           <strong>{reading.liters.toLocaleString(locale)} L</strong>
-          <span>{t('checked')} · {new Date(reading.checkedAt).toLocaleTimeString(locale)}</span>
+          <span>{t('checked')} · {new Date(reading.checkedAt).toLocaleString(locale, { dateStyle: 'short', timeStyle: 'short' })}</span>
         </>
       )}
       {failed && <span className="untar-reading__error">{t('fuelError')}</span>}
