@@ -127,7 +127,7 @@ function FuelCounter() {
             !Number.isFinite(new Date(data.checkedAt).getTime())) throw new Error('Invalid reading');
         if (active) {
           setReading(previous => previous?.checkedAt > data.checkedAt ? previous : data);
-          setFailed(data.archived || Date.now() - data.checkedAt > 15 * 60000);
+          setFailed(data.archived || Date.now() - data.checkedAt > (6 * 60 + 15) * 60000);
         }
       } catch {
         if (active) {
@@ -139,7 +139,7 @@ function FuelCounter() {
       }
     }
     refresh();
-    const timer = setInterval(refresh, 60000);
+    const timer = setInterval(refresh, 5 * 60000);
     document.addEventListener('visibilitychange', refresh);
     return () => {
       active = false;
@@ -156,7 +156,7 @@ function FuelCounter() {
         <>
           <strong>{reading.liters.toLocaleString(locale)} L</strong>
           {next && <progress aria-label={t('mission')} value={reading.liters} max={next[0] * 1e6} />}
-          <span>{t('checked')} · {new Date(reading.checkedAt).toLocaleString(locale, { dateStyle: 'short', timeStyle: 'short' })}</span>
+          <span>{t('checked')} (6 h) · {new Date(reading.checkedAt).toLocaleString(locale, { dateStyle: 'short', timeStyle: 'short' })}</span>
         </>
       )}
       {failed && <span className="untar-reading__error">{t('fuelError')}</span>}

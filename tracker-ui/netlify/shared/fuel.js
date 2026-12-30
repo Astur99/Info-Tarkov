@@ -40,10 +40,3 @@ export function validateReading(data, now = Date.now()) {
       three * 3 + five * 5 === liters) return { liters, checkedAt, three, five };
   return { liters, checkedAt };
 }
-
-
-export async function refresh(store, read = readCounter) {
-  const reading = validateReading(await read());
-  await store.setJSON('latest', reading);
-  return reading;
-}
