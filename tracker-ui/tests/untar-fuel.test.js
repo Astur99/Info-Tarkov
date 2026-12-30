@@ -1,3 +1,4 @@
+import { latestReading } from '../netlify/functions/untar-fuel.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { canisters, parseLiters, validateReading, refresh } from '../netlify/shared/fuel.js';
@@ -32,4 +33,15 @@ test('canister counts must add up to the displayed litres', () => {
   const text = '5L. – 174 016 pcs. 3L. – 258 137 pcs.';
   assert.deepEqual(canisters(text, 1644491), { three: 258137, five: 174016 });
   assert.deepEqual(canisters(text, 1644492), {});
+});
+
+test('each request refreshes both canister counts and litres as one reading', async () => {
+  const store = { async get() { return this.value; }, async setJSON(_, v) { this.value = v; } };
+  const now = Date.now();
+  for (const n of [0, 1]) {
+    const data = { three: 258200+n, five: 174056+n, liters: 1644880+8*n, checkedAt: now+n };
+    assert.deepEqual(await latestReading(store, async () => data), data);
+  }
+  assert.deepEqual(await latestReading(store, async () => { throw Error('HTTP 403'); }),
+    { ...store.value, archived: true });
 });

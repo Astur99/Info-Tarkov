@@ -1,30 +1,28 @@
 import snapshot from '../../src/modules/seasonal/fuelSnapshot.js';
 import { getStore } from '@netlify/blobs';
-import { readCounter, refresh, validateReading } from '../shared/fuel.js';
+import { readCounter, validateReading } from '../shared/fuel.js';
 
 let pending;
 
-async function latestReading() {
-  const store = getStore('untar-control');
-  const data = await store.get('latest', { type: 'json' });
-  if (data && data.checkedAt >= snapshot.checkedAt) return validateReading(data);
-  const initial = await store.get('initial', { type: 'json' });
-  if (initial) return { ...snapshot, archived: true };
+export async function latestReading(store, read = readCounter) {
   try {
-    return await refresh(store);
+    const current = validateReading(await read());
+    await store.setJSON('latest', current).catch(() => {});
+    return current;
   } catch {
-    await store.setJSON('initial', snapshot);
-    return { ...snapshot, archived: true };
+    const data = await store.get('latest', { type: 'json' }).catch(() => null);
+    const previous = data?.checkedAt >= snapshot.checkedAt ? validateReading(data) : snapshot;
+    return { ...previous, archived: true };
   }
 }
 
 export default async function fuel(request, context) {
   if (request.method !== 'GET') return new Response(null, { status: 405 });
   try {
-    pending ??= (context ? latestReading() : readCounter()).finally(() => { pending = undefined; });
+    pending ??= (context ? latestReading(getStore('untar-control')) : readCounter()).finally(() => { pending = undefined; });
     return Response.json(await pending, { headers: {
       'Cache-Control': 'no-store',
-      'Netlify-CDN-Cache-Control': 'public, durable, s-maxage=30'
+      'Netlify-CDN-Cache-Control': 'no-store'
     } });
   } catch {
     return Response.json({ error: 'Reading unavailable' }, { status: 503 });
