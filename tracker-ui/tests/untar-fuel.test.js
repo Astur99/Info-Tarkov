@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseLiters, validateReading, refresh } from '../netlify/shared/fuel.js';
+import { canisters, parseLiters, validateReading, refresh } from '../netlify/shared/fuel.js';
 
 test('reads only the fuel total, including the official decorative arrows', () => {
   const markup = '<div class="counter"><span>></span>1 596 100<span><</span></div>';
@@ -26,4 +26,10 @@ test('failed upstream refresh leaves the previous reading intact', async () => {
   await assert.rejects(refresh(store, async () => { throw Error('HTTP 403'); }));
   await assert.rejects(refresh(store, async () => ({ liters: -1 })));
   assert.deepEqual(store.latest, sample);
+});
+
+test('canister counts must add up to the displayed litres', () => {
+  const text = '5L. – 174 016 pcs. 3L. – 258 137 pcs.';
+  assert.deepEqual(canisters(text, 1644491), { three: 258137, five: 174016 });
+  assert.deepEqual(canisters(text, 1644492), {});
 });

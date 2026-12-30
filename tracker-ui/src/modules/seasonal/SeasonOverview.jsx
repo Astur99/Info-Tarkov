@@ -1,3 +1,4 @@
+import fuelSnapshot from './fuelSnapshot';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { GLOBAL_MODIFIERS, PERSONAL_MODIFIERS } from './seasonalData';
@@ -99,7 +100,11 @@ function RewardGallery() {
   );
 }
 
-const fuelSnapshot = {"liters":1643676,"checkedAt":1798635847318};
+// Million litres, change to offer limit, commission, message lifetime.
+const milestones = [
+  [8, '1', 15, 24], [12, '+1', 12, 32], [15, '—', 10, 48],
+  [20, '+1', 8, 60], [25, '—', 6, 72], [30, '+1', 3, null]
+];
 
 function FuelCounter() {
   const { t, i18n } = useTranslation(undefined, { keyPrefix: 'seasonOverview' });
@@ -144,18 +149,35 @@ function FuelCounter() {
   }, []);
 
   const locale = i18n.resolvedLanguage;
-  return (
+  const next = milestones.find(([goal]) => goal * 1e6 > reading?.liters);
+  return (<>
     <div className="untar-reading" role="status">
       {reading && (
         <>
           <strong>{reading.liters.toLocaleString(locale)} L</strong>
+          {next && <progress aria-label={t('mission')} value={reading.liters} max={next[0] * 1e6} />}
           <span>{t('checked')} · {new Date(reading.checkedAt).toLocaleString(locale, { dateStyle: 'short', timeStyle: 'short' })}</span>
         </>
       )}
       {failed && <span className="untar-reading__error">{t('fuelError')}</span>}
       {!reading && !failed && <span>{t('fuelLoading')}</span>}
     </div>
-  );
+        <a className="untar-action" href="https://www.escapefromtarkov.com/counter/untar-control" target="_blank" rel="noreferrer">
+          {t('counter')} <span aria-hidden="true">↗</span>
+        </a>
+    <details className="untar-goals">
+      <summary>{t('fuelDetails')}{reading && next && ' · ' + (reading.liters / (next[0] * 1e6)).toLocaleString(locale, { style: 'percent', maximumFractionDigits: 1 }) + ' · ' + (next[0] * 1e6).toLocaleString(locale) + ' L'}</summary>
+      {reading?.three != null && <p>3 L × {reading.three.toLocaleString(locale)} · 5 L × {reading.five.toLocaleString(locale)}</p>}
+      <table>
+        <thead><tr><th>L</th><th>{t('offers')}</th><th>{t('fee')}</th><th>{t('mail')}</th></tr></thead>
+        <tbody>{milestones.map(([goal, limit, fee, hours]) =>
+          <tr key={goal} className={next?.[0] === goal ? 'next' : ''}>
+            <th scope="row">{reading?.liters >= goal * 1e6 ? '✓ ' : next?.[0] === goal ? '→ ' : ''}{goal} M</th>
+            <td>{limit}</td><td>{fee}%</td><td>{hours ? hours + ' h' : '?'}</td>
+          </tr>)}</tbody>
+      </table>
+    </details>
+  </>);
 }
 
 function FuelIcon() {
@@ -180,9 +202,7 @@ export default function SeasonOverview({ onConfigure }) {
           <p>{t('market')}</p>
         </div>
         <FuelCounter />
-        <a className="untar-action" href="https://www.escapefromtarkov.com/counter/untar-control" target="_blank" rel="noreferrer">
-          {t('counter')} <span aria-hidden="true">↗</span>
-        </a>
+
       </aside>
 
       <section className="untar-pmc">

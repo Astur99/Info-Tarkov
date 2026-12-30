@@ -253,3 +253,11 @@
   .untar-woods { background-position: 76% center; background-color: #06121bc9; background-blend-mode: multiply; }
   .untar-woods p { max-width: none; }
 }
+
+.untar-reading progress { width: 100%; height: 6px; accent-color: var(--untar-blue); }
+.untar-goals { grid-column: 1 / -1; color: #b7c8d3; font-variant-numeric: tabular-nums; }
+.untar-goals summary { cursor: pointer; color: var(--untar-blue); font-weight: 700; }
+.untar-goals table { width: 100%; max-width: 700px; border-collapse: collapse; margin-top: .75rem; }
+.untar-goals th, .untar-goals td { text-align: left; padding: .45rem .25rem; border-top: var(--untar-rule); }
+.untar-goals .next { background: #83caff14; color: var(--untar-blue); }
+@media (max-width: 540px) { .untar-goals table { font-size: .8rem; } }
