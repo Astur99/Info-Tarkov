@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseLiters } from '../netlify/functions/untar-fuel.js';
+import { parseLiters } from '../netlify/edge-functions/untar-fuel.js';
 
 test('reads only the fuel total, including the official decorative arrows', () => {
   const markup = '<div class="counter"><span>></span>1 596 100<span><</span></div>';

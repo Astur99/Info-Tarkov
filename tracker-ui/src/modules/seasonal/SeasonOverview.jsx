@@ -99,7 +99,7 @@ function RewardGallery() {
   );
 }
 
-const fuelSnapshot = {"liters":1598987,"checkedAt":1798617587349};
+const fuelSnapshot = {"liters":1643282,"checkedAt":1798635762928};
 
 function FuelCounter() {
   const { t, i18n } = useTranslation(undefined, { keyPrefix: 'seasonOverview' });

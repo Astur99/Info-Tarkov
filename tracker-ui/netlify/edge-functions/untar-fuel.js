@@ -25,7 +25,7 @@ export default async function fuel(request) {
     pending ??= readCounter().finally(() => { pending = undefined; });
     return Response.json(await pending, { headers: {
       'Cache-Control': 'no-store',
-      'Netlify-CDN-Cache-Control': 'public, durable, s-maxage=15'
+      'Netlify-CDN-Cache-Control': 'public, s-maxage=30'
     } });
   } catch (error) {
     const upstream = /^HTTP [0-9]{3}$/.test(error.message) ? error.message : error.name;
@@ -33,4 +33,4 @@ export default async function fuel(request) {
   }
 }
 
-export const config = { path: '/api/untar-fuel' };
+export const config = { path: '/api/untar-fuel', cache: 'manual' };
