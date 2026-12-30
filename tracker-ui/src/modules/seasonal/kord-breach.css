@@ -1,11 +1,11 @@
 .kord-page {
   min-height: 100vh;
   position: relative;
-  overflow-x: hidden;
+  overflow-x: clip;
   padding: 3rem clamp(1rem, 4vw, 5rem) 6rem;
   color: #f4f2eb;
   background:
-    radial-gradient(circle at 72% 8%, rgba(200, 147, 43, 0.12), transparent 32rem),
+    radial-gradient(circle at 72% 8%, rgba(52, 141, 207, 0.16), transparent 32rem),
     radial-gradient(circle at 12% 32%, rgba(113, 137, 105, 0.08), transparent 30rem),
     #080a09;
   font-family: 'Rajdhani', sans-serif;
@@ -44,7 +44,7 @@
 .kord-eyebrow,
 .kord-overview__lead > span,
 .kord-section-heading > span {
-  color: #bfa468;
+  color: #80bfe9;
   font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 2.2px;
@@ -55,7 +55,7 @@
   font-size: clamp(3rem, 7vw, 6.4rem);
   line-height: 0.9;
   letter-spacing: -1px;
-  text-shadow: 0 0 38px rgba(217, 164, 57, 0.12);
+  text-shadow: 0 0 38px rgba(52, 141, 207, 0.18);
 }
 
 .kord-header p,
@@ -122,7 +122,7 @@
   padding: 0.75rem 1rem;
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 6px;
-  color: #767a75;
+  color: #9da6ab;
   background: rgba(255, 255, 255, 0.02);
   font: 900 0.7rem 'Rajdhani', sans-serif;
   letter-spacing: 1.3px;
@@ -130,9 +130,9 @@
 }
 
 .kord-tabs button.is-active {
-  color: #14130f;
-  border-color: #c4ad76;
-  background: #c4ad76;
+  color: #09131b;
+  border-color: #80bfe9;
+  background: #80bfe9;
 }
 
 .kord-section { padding-top: 2.6rem; }
@@ -211,9 +211,9 @@
   display: grid;
   place-items: center;
   overflow: hidden;
-  border: 1px solid rgba(196, 173, 118, 0.24);
+  border: 1px solid rgba(85, 162, 216, 0.3);
   border-radius: 8px;
-  background: radial-gradient(circle, rgba(196, 173, 118, 0.13), rgba(8, 10, 9, 0.72));
+  background: radial-gradient(circle, rgba(85, 162, 216, 0.14), rgba(8, 10, 9, 0.72));
 }
 
 .kord-global-card__icon img {
@@ -231,6 +231,9 @@
   letter-spacing: 1.3px;
 }
 
+.kord-global-card small,
+.kord-modifier__selected { color: #80bfe9; }
+
 .kord-global-card h3,
 .kord-source-card h3,
 .kord-achievement h3 {
@@ -242,7 +245,7 @@
 .kord-source-card p,
 .kord-achievement p {
   margin: 0;
-  color: #848983;
+  color: #a4aba7;
   line-height: 1.48;
 }
 
@@ -264,6 +267,10 @@
 }
 
 .kord-balance {
+  position: sticky;
+  top: 0.5rem;
+  z-index: 2;
+  background-color: #0a0d10;
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
@@ -299,12 +306,13 @@
 
 .kord-modifier {
   min-height: 158px;
+  scroll-margin-top: 7rem;
   display: grid;
   grid-template-columns: 64px minmax(0, 1fr);
   align-items: start;
   gap: 0.9rem;
   position: relative;
-  padding: 1rem;
+  padding: 1rem 1rem 2rem;
   border-radius: 7px;
   color: #f2f2ee;
   text-align: left;
@@ -334,10 +342,11 @@
 .kord-modifier--negative .kord-modifier__icon { border-color: rgba(190, 91, 78, 0.34); background: rgba(63, 27, 24, 0.34); }
 .kord-modifier__body { min-width: 0; display: block; }
 .kord-modifier__topline { display: flex; justify-content: space-between; gap: 0.8rem; }
-.kord-modifier__topline strong { font-size: 0.96rem; }
+.kord-modifier__topline strong { font-size: 0.96rem; overflow-wrap: anywhere; }
+.kord-modifier__topline > span { flex-shrink: 0; }
 .kord-modifier--positive .kord-modifier__topline > span { color: #8fbd7e; font-size: 0.76rem; font-weight: 900; }
 .kord-modifier--negative .kord-modifier__topline > span { color: #df7d6d; font-size: 0.76rem; font-weight: 900; }
-.kord-modifier__effect { display: block; margin-top: 0.7rem; color: #858a84; font-size: 0.83rem; line-height: 1.42; }
+.kord-modifier__effect { display: block; margin-top: 0.7rem; color: #a4aba7; font-size: 0.83rem; line-height: 1.42; }
 .kord-modifier__selected { position: absolute; right: 1rem; bottom: 0.75rem; }
 
 .kord-wiki-attribution {
@@ -472,7 +481,7 @@
 
 .kord-pass-pages {
   display: grid;
-  grid-template-columns: repeat(12, minmax(64px, 1fr));
+  grid-template-columns: repeat(11, minmax(64px, 1fr));
   gap: 0.4rem;
   margin: 1.3rem 0 1rem;
   overflow-x: auto;
@@ -796,6 +805,13 @@
   .kord-pass-search__results > div { grid-template-columns: 1fr; }
 }
 
+@media (max-width: 900px) {
+  /* Keep the viewport as the scroll container for the sticky points bar. */
+  :is(body, #root, .app-content):has(.kord-balance) {
+    overflow-x: clip;
+  }
+}
+
 @media (max-width: 680px) {
   .kord-page { padding: 1.4rem 0.85rem 4rem; }
   .kord-header h1 { font-size: 3.1rem; }
@@ -806,8 +822,10 @@
   .kord-pass-reward-grid,
   .kord-document-grid,
   .kord-achievement-grid { grid-template-columns: 1fr; }
-  .kord-source-card,
-  .kord-balance { grid-template-columns: 1fr; }
+  .kord-source-card { grid-template-columns: 1fr; }
+  .kord-balance { grid-template-columns: 1fr auto; gap: 0.2rem 0.6rem; padding: 0.65rem; }
+  .kord-balance p { margin: 0; }
+  .kord-balance button { grid-column: 2; grid-row: 1 / 3; }
   .kord-document { grid-template-columns: 58px minmax(0, 1fr) auto; }
   .kord-document__visual { width: 58px; height: 72px; }
   .kord-global-card { grid-template-columns: 68px minmax(0, 1fr); }
@@ -827,3 +845,15 @@
   .kord-maps__toolbar { align-items: flex-start; flex-direction: column; }
   .kord-maps__frame { height: 72vh; min-height: 520px; }
 }
+
+.untar-records > section { margin: 2rem 0; }
+.untar-records > section > h3 { color: #83caff; margin-bottom: 1rem; }
+.untar-records > p, .untar-pass-note { color: #b7cbd9; line-height: 1.55; margin: .8rem 0; }
+.untar-pass-note a, .untar-records a { color: #83caff; }
+.untar-conditions { display:flex; flex-wrap:wrap; gap:.4rem; margin:.6rem 0; }
+.untar-conditions span, .untar-records button {
+  background:#101e29; padding:.3rem .6rem; color:#bcd3e2; border:1px solid #34546b; font:inherit;
+}
+.untar-records button { cursor:pointer; }
+.untar-conditions .picked, .untar-records button:hover { color:#83caff; border-color:currentColor; }
+.untar-conditions strong, .untar-records button[aria-pressed=true] { color:#8ce5b5; }

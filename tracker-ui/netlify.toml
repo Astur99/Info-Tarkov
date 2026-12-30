@@ -35,3 +35,8 @@
   from = "/api/tarkov-quests"
   to = "/.netlify/functions/tarkov-quests"
   status = 200
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

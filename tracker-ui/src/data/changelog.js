@@ -18,6 +18,31 @@ export const VERSION_POLICY = {
 
 export const changelogEntries = [
   {
+    version: '1.7.0',
+    date: '2026-12-30',
+    codename: 'UNTAR Control',
+    type: 'feature',
+    title: { es: 'Temporada 2 · UNTAR Control', en: 'Season 2 · UNTAR Control' },
+    summary: {
+      es: 'Planifica tu temporada con la guía de UNTAR, los modificadores y el seguimiento local de logros y recompensas.',
+      en: 'Plan your season with the UNTAR guide, modifiers and local achievement and reward tracking.'
+    },
+    changes: [
+      { type: 'added', text: {
+        es: 'La presentación incluye las reglas de UNTAR y el contador comunitario de combustible de Peacekeeper, que se consulta al entrar y cada minuto.',
+        en: 'The overview includes UNTAR rules and the Peacekeeper community fuel counter, refreshed on entry and every minute.'
+      } },
+      { type: 'added', text: {
+        es: 'Consulta los 21 logros y compara sus requisitos con tus modificadores de temporada.',
+        en: 'Check the 21 achievements against your seasonal modifier choices.'
+      } },
+      { type: 'added', text: {
+        es: 'El pase reúne 50 recompensas en 11 páginas. El cálculo de documentos tiene en cuenta lo ya reclamado y señala los costes pendientes.',
+        en: 'Browse 50 rewards across 11 pages. Document estimates account for claimed rewards and flag unknown costs.'
+      } }
+    ]
+  },
+  {
     version: '1.6.0',
     date: '2026-09-02',
     codename: 'Kord Cartography',

@@ -1,0 +1,35 @@
+const source = 'https://www.escapefromtarkov.com/site/api/v1/counter/untar-control';
+let pending;
+
+export function parseLiters(template) {
+  const counters = template.match(/<div\s+class=["']counter["']\s*>[\s\S]*?<\/div>/gi);
+  if (counters?.length !== 1) throw new Error('Missing or ambiguous fuel counter');
+  const value = counters[0].replace(/<\/?(?:div|span)\b[^>]*>/gi, '')
+    .replace(/&nbsp;/gi, ' ').replace(/^[>\s]+|[<\s]+$/g, '');
+  if (!/^(?:\d+|\d{1,3}(?:\s+\d{3})+)$/.test(value)) throw new Error('Invalid fuel counter');
+  const liters = Number(value.replace(/\s/g, ''));
+  if (!Number.isSafeInteger(liters)) throw new Error('Invalid liters');
+  return liters;
+}
+
+async function readCounter() {
+  const response = await fetch(source, { signal: AbortSignal.timeout(8000) });
+  if (!response.ok) throw new Error('Counter unavailable');
+  const { template } = await response.json();
+  return { liters: parseLiters(template), checkedAt: Date.now() };
+}
+
+export default async function fuel(request) {
+  if (request.method !== 'GET') return new Response(null, { status: 405, headers: { Allow: 'GET' } });
+  try {
+    pending ??= readCounter().finally(() => { pending = undefined; });
+    return Response.json(await pending, { headers: {
+      'Cache-Control': 'no-store',
+      'Netlify-CDN-Cache-Control': 'public, durable, s-maxage=15'
+    } });
+  } catch {
+    return Response.json({ error: 'Counter unavailable' }, { status: 502, headers: { 'Cache-Control': 'no-store' } });
+  }
+}
+
+export const config = { path: '/api/untar-fuel' };

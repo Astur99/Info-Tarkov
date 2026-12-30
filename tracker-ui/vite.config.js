@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import sitemap from 'vite-plugin-sitemap'
+import fuel from './netlify/functions/untar-fuel.js'
 import { Buffer } from 'node:buffer'
 import { handler as imageProxyHandler } from './netlify/functions/image-proxy.js'
 import { handler as pmcProfileHandler } from './netlify/functions/pmc-profile.js'
@@ -9,6 +10,12 @@ import { handler as goonsTrackerHandler } from './netlify/functions/goons-tracke
 const localApiPlugin = () => ({
   name: 'info-tarkov-local-api',
   configureServer(server) {
+    server.middlewares.use('/api/untar-fuel', async (req, res) => {
+      const response = await fuel(req);
+      res.writeHead(response.status, Object.fromEntries(response.headers));
+      res.end(await response.text());
+    });
+
     server.middlewares.use('/api/pmc-profile', async (req, res) => {
       try {
         const requestUrl = new URL(req.url || '', 'http://localhost');

@@ -1,6 +1,8 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { loadSeasonalIntel } from './seasonalApi';
+import UntarAchievements from './UntarAchievements';
+import SeasonOverview from './SeasonOverview';
 import {
   BATTLE_PASS_DOCUMENTS,
   BATTLE_PASS_PAGES,
@@ -15,92 +17,34 @@ import {
   SEASON
 } from './seasonalData';
 import './kord-breach.css';
+import './season-overview.css';
 
-const BUILD_STORAGE_KEY = 'info_tarkov_kord_breach_modifier_build';
-const DOCUMENT_STORAGE_KEY = 'info_tarkov_kord_breach_documents';
-const REWARD_STORAGE_KEY = 'info_tarkov_kord_breach_claimed_rewards';
-const WISHLIST_STORAGE_KEY = 'info_tarkov_kord_breach_reward_wishlist';
-
-const SPANISH_EFFECTS = {
-  'no-insurance': 'El seguro está desactivado para todos los PMC estacionales.',
-  handyman: 'Los crafteos tardan un 50% menos y Crafting comienza en nivel 51.',
-  'seasoned-pmcs': 'Los personajes estacionales obtienen un 25% más de experiencia en raid.',
-  'armor-shortage': 'Los comerciantes ofrecen una selección reducida de armaduras.',
-  'black-division': 'Los operativos de Black Division pueden aparecer en localizaciones específicas.',
-  'no-fir-hideout': 'Las mejoras del refugio no necesitan estado Encontrado en Raid.',
-  'street-tax': 'Una vez por semana, algunos Scavs te pagan dinero de protección.',
-  diet: 'La comida y las bebidas consumen un 50% menos de recurso.',
-  'juice-time': 'Beber zumo otorga el efecto Analgésico durante 60 segundos.',
-  hypodipsia: 'La hidratación se consume un 20% más despacio.',
-  'sailors-nostalgia': 'El pescado enlatado otorga Regeneración de salud (+2) durante 30 segundos.',
-  sprinter: 'La velocidad de carrera aumenta un 5%.',
-  polyphagia: 'La energía se consume un 20% más despacio.',
-  thrombophilia: 'La probabilidad de sangrado disminuye un 25%.',
-  'marathon-runner': 'La resistencia de brazos y piernas se consume un 20% más despacio.',
-  hercules: 'Fuerza y Resistencia comienzan en nivel 15.',
-  'tarkov-shooter': 'Fusiles de cerrojo comienza en nivel 25 y progresa un 100% más rápido.',
-  youth: 'La energía se consume un 20% más despacio y la resistencia de extremidades aumenta en 10.',
-  'sturdy-bones': 'La probabilidad de fractura disminuye un 25% y el daño por caída un 20%.',
-  'bush-borne': 'La vegetación provoca un 75% menos de ruido y ralentización.',
-  safecracker: 'Las llaves mecánicas tienen un 25% de probabilidad de no perder durabilidad.',
-  average: 'Las habilidades comienzan en nivel 25, pero no pueden seguir progresando salvo Crafting.',
-  'kappa-protocol': 'Recibes inmediatamente el contenedor seguro Kappa.',
-  prodigy: 'La experiencia obtenida por las habilidades aumenta un 30%.',
-  lucky: '¡La fortuna favorece a los audaces!',
-  'chronic-fatigue': 'La energía se consume un 20% más rápido.',
-  'third-leg': 'La velocidad de movimiento baja un 1%, pero Therapist vende un 5% más barato.',
-  polydipsia: 'La hidratación se consume un 15% más rápido.',
-  'dr-jekyll': 'El estado Herida reciente no puede eliminarse antes de terminar la raid.',
-  hemophilia: 'La probabilidad de sangrado aumenta un 25%.',
-  'well-that-hurt': 'Los botiquines consumen un 25% más de recurso.',
-  'personality-vacuum': 'Carisma no puede aumentar y los objetos de comerciantes cuestan un 20% más.',
-  allergic: 'Te vuelves alérgico a tres objetos aleatorios de Provisiones o Medicación.',
-  osteoporosis: 'La probabilidad de fractura aumenta un 25% y el daño por caída un 20%.',
-  incompetent: 'La mayoría de habilidades progresan un 25% más lento y quedan limitadas al nivel 30.',
-  'broken-secure-container': 'El contenedor seguro queda restringido a determinadas categorías de objetos.',
-  unlucky: 'Tu mala suerte puede tener consecuencias graves.',
-  exhaustion: 'La resistencia de extremidades se recupera un 20% más despacio y se reduce en 10.',
-  'no-flea-market': 'El acceso al Flea Market queda desactivado.',
-};
+const BUILD_STORAGE_KEY = 'info_tarkov_untar_control_modifier_build';
+const DOCUMENT_STORAGE_KEY = 'info_tarkov_untar_control_documents';
+const REWARD_STORAGE_KEY = 'info_tarkov_untar_control_claimed_rewards';
+const WISHLIST_STORAGE_KEY = 'info_tarkov_untar_control_reward_wishlist';
 
 const SPANISH_DOCUMENT_NAMES = {
-  '6a317b9692cfdcddcb02a58e': 'Expedientes de personal PMC',
-  '6a31807f17005505b70d5827': 'Documentos financieros',
-  '6a3181f178450ec91c0ea1aa': 'Documentación de proyecto',
-  '6a31824878450ec91c0ea1ae': 'Planos y documentación técnica',
-  '6a31828557705071410ca00e': 'Documentación de pruebas',
-  '6a3182b72fd891345e047eef': 'Documentación de usuario',
-  '6a3182dc6cd8de21cf0a3a7d': 'Documentos médicos',
-  '6a31830dde69ceafd805afa0': 'Documentación técnica',
+  '6aede7f459cabf487f9259ad': 'Expedientes de personal PMC',
+  '6aede7f3179ad57c2e08dc67': 'Documentos financieros',
+  '6aede7f52510c33996f99bd6': 'Documentación de proyecto',
+  '6aede7f6c40bc141ae6e05f8': 'Planos y documentación técnica',
+  '6aede7f7493dd60fdd6aec84': 'Documentación de pruebas',
+  '6aede7f80d6d8715ffecbd7d': 'Documentación de usuario',
+  '6aede7f95a386fe500765966': 'Documentos médicos',
+  '6aede7fa93dc8cb89cdfb5df': 'Documentación técnica',
   '6a3183258f113efdb7093622': 'Documentos clasificados'
 };
 
 const COPY = {
   es: {
-    back: 'VOLVER AL MENÚ',
-    eyebrow: 'CENTRO DE OPERACIONES ESTACIONAL',
-    subtitle: 'Planifica tu PMC estacional, equilibra modificadores y controla el progreso documental de KORD BREACH.',
     live: 'DATOS ESTACIONALES CONECTADOS',
     cached: 'USANDO ÚLTIMA COPIA VÁLIDA',
     loading: 'SINCRONIZANDO INTEL...',
-    tabs: ['MODIFICADORES', 'BATTLE PASS', 'MAPAS', 'LOGROS'],
-    mandatory: 'OBLIGATORIO',
-    mandatoryPerks: 'PERKS OBLIGATORIOS',
-    mandatoryPerksBody: 'Se aplican automáticamente a todos los PMC estacionales y no pueden desactivarse.',
-    selectablePerks: 'PERKS SELECCIONABLES',
-    selectablePerksBody: 'Construye tu PMC combinando ventajas que consumen puntos con desventajas que los aportan.',
-    builderTitle: 'Constructor de PMC estacional',
-    builderBody: 'Los modificadores negativos aportan puntos y los positivos los consumen. El balance final debe ser cero o superior.',
-    balance: 'BALANCE',
-    valid: 'CONFIGURACIÓN VÁLIDA',
-    invalid: 'FALTAN PUNTOS NEGATIVOS',
-    reset: 'REINICIAR BUILD',
-    positive: 'VENTAJAS · RESTAN PUNTOS',
-    negative: 'DESVENTAJAS · SUMAN PUNTOS',
     documentsTitle: 'Documentación de TerraGroup',
     documentsBody: 'Marca lo que ya hayas entregado o guardado. Classified Documents puede sustituir cualquier tipo requerido.',
-    battlePassTitle: 'Pase de batalla KORD BREACH',
-    battlePassBody: 'Consulta las 12 páginas, sus recompensas y el coste documental de cada una sin abrirlas una por una dentro del juego.',
+    battlePassTitle: 'Pase de batalla UNTAR CONTROL',
+    battlePassBody: 'Consulta las 11 páginas, sus recompensas y el coste documental de cada una sin abrirlas una por una dentro del juego.',
     rewards: 'RECOMPENSAS',
     verifiedCosts: 'COSTES VERIFICADOS',
     claimedRewards: 'RECLAMADAS',
@@ -123,8 +67,8 @@ const COPY = {
     emptyWishlist: 'Añade recompensas para calcular una ruta documental conjunta.',
     wishlistRoute: 'RUTA CONJUNTA HASTA LA RECOMPENSA MÁS LEJANA',
     cumulativeTitle: 'DOCUMENTOS ACUMULADOS HASTA ESTA RECOMPENSA',
-    knownMinimum: 'MÍNIMO VERIFICADO',
-    sharedProgress: 'El progreso compartido se calcula una sola vez, sin duplicar páginas anteriores.',
+    knownMinimum: 'COSTE CONOCIDO DE LA RUTA',
+    sharedProgress: 'Las páginas previas se completan con las opciones de menor coste conocido. Se descuentan las recompensas reclamadas.',
     unverifiedWarning: 'Hay costes anteriores pendientes de confirmar. El total mostrado es el mínimo conocido.',
     pendingPrevious: 'COSTES PREVIOS SIN VERIFICAR',
     selectRewardHint: 'Selecciona una recompensa para ver el coste documental acumulado.',
@@ -142,35 +86,16 @@ const COPY = {
     sourceTitle: 'Cobertura actual de datos',
     sourceBody: 'Objetos y logros se actualizan desde Tarkov.dev. Los modificadores se mantienen en una capa verificada hasta que la API los estructure.',
     noAchievements: 'No se pudieron cargar los logros estacionales.',
-    retry: 'REINTENTAR',
-    selected: 'SELECCIONADO',
-    wikiAttribution: 'Iconos y datos de perks: Escape from Tarkov Wiki · CC BY-NC-SA'
+    retry: 'REINTENTAR'
   },
   en: {
-    back: 'BACK TO MENU',
-    eyebrow: 'SEASONAL OPERATIONS CENTER',
-    subtitle: 'Plan your Seasonal PMC, balance modifiers and track KORD BREACH documentation progress.',
     live: 'SEASONAL DATA CONNECTED',
     cached: 'USING LAST VALID SNAPSHOT',
     loading: 'SYNCING INTEL...',
-    tabs: ['MODIFIERS', 'BATTLE PASS', 'MAPS', 'ACHIEVEMENTS'],
-    mandatory: 'MANDATORY',
-    mandatoryPerks: 'MANDATORY PERKS',
-    mandatoryPerksBody: 'Automatically applied to every Seasonal PMC and cannot be disabled.',
-    selectablePerks: 'SELECTABLE PERKS',
-    selectablePerksBody: 'Build your PMC by combining advantages that spend points with disadvantages that grant them.',
-    builderTitle: 'Seasonal PMC builder',
-    builderBody: 'Negative modifiers grant points and positive modifiers spend them. Final balance must be zero or higher.',
-    balance: 'BALANCE',
-    valid: 'VALID CONFIGURATION',
-    invalid: 'MORE NEGATIVE POINTS REQUIRED',
-    reset: 'RESET BUILD',
-    positive: 'ADVANTAGES · SPEND POINTS',
-    negative: 'DISADVANTAGES · GRANT POINTS',
     documentsTitle: 'TerraGroup documentation',
     documentsBody: 'Mark documents you have stored or submitted. Classified Documents can replace any required type.',
-    battlePassTitle: 'KORD BREACH Battle Pass',
-    battlePassBody: 'Browse all 12 pages, their rewards and each document cost without opening every item inside the game.',
+    battlePassTitle: 'UNTAR CONTROL Battle Pass',
+    battlePassBody: 'Browse all 11 pages, their rewards and each document cost without opening every item inside the game.',
     rewards: 'REWARDS',
     verifiedCosts: 'VERIFIED COSTS',
     claimedRewards: 'CLAIMED',
@@ -193,8 +118,8 @@ const COPY = {
     emptyWishlist: 'Add rewards to calculate one combined document route.',
     wishlistRoute: 'COMBINED ROUTE TO THE FURTHEST REWARD',
     cumulativeTitle: 'CUMULATIVE DOCUMENTS TO THIS REWARD',
-    knownMinimum: 'VERIFIED MINIMUM',
-    sharedProgress: 'Shared progression is calculated once, without duplicating earlier pages.',
+    knownMinimum: 'KNOWN ROUTE COST',
+    sharedProgress: 'Earlier pages use the cheapest known options. Claimed rewards are deducted.',
     unverifiedWarning: 'Some earlier costs are still unverified. The displayed total is the known minimum.',
     pendingPrevious: 'UNVERIFIED EARLIER COSTS',
     selectRewardHint: 'Select a reward to see its cumulative document cost.',
@@ -212,9 +137,7 @@ const COPY = {
     sourceTitle: 'Current data coverage',
     sourceBody: 'Items and achievements update through Tarkov.dev. Modifiers use a verified layer until the API structures them.',
     noAchievements: 'Seasonal achievements could not be loaded.',
-    retry: 'RETRY',
-    selected: 'SELECTED',
-    wikiAttribution: 'Perk icons and data: Escape from Tarkov Wiki · CC BY-NC-SA'
+    retry: 'RETRY'
   }
 };
 
@@ -227,14 +150,13 @@ const readStoredList = (key) => {
   }
 };
 
-const formatPercent = (value, locale) =>
-  new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(Number(value || 0));
-
-export default function KordBreachModule({ onViewChange }) {
-  const { i18n } = useTranslation();
+export default function SeasonalModule({ onViewChange }) {
+  const { i18n, t } = useTranslation();
   const language = String(i18n.resolvedLanguage || i18n.language || 'en').split('-')[0];
   const copy = COPY[language] || COPY.en;
-  const [activeTab, setActiveTab] = useState('modifiers');
+  const [activeTab, setActiveTab] = useState('overview');
+  const isOverview = activeTab === 'overview';
+  const needsIntel = activeTab === 'battle-pass';
   const [intel, setIntel] = useState(null);
   const [intelError, setIntelError] = useState('');
   const [selectedModifiers, setSelectedModifiers] = useState(() => readStoredList(BUILD_STORAGE_KEY));
@@ -245,9 +167,13 @@ export default function KordBreachModule({ onViewChange }) {
   const [battlePassTag, setBattlePassTag] = useState('all');
   const [selectedRewardId, setSelectedRewardId] = useState('');
   const [selectedPage, setSelectedPage] = useState(1);
-  const [refreshKey, setRefreshKey] = useState(0);
+
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+  }, [activeTab]);
 
   useEffect(() => {
+    if (!needsIntel) return;
     let active = true;
     loadSeasonalIntel(language)
       .then((data) => {
@@ -263,7 +189,7 @@ export default function KordBreachModule({ onViewChange }) {
     return () => {
       active = false;
     };
-  }, [language, refreshKey]);
+  }, [needsIntel, language]);
 
   const selectedSet = useMemo(() => new Set(selectedModifiers), [selectedModifiers]);
   const trackedSet = useMemo(() => new Set(trackedDocuments), [trackedDocuments]);
@@ -305,18 +231,18 @@ export default function KordBreachModule({ onViewChange }) {
     [selectedRewardId]
   );
   const selectedRewardProgress = useMemo(
-    () => getBattlePassProgressRequirements(selectedReward ? [selectedReward.id] : []),
-    [selectedReward]
+    () => getBattlePassProgressRequirements(selectedReward ? [selectedReward.id] : [], claimedSet),
+    [selectedReward, claimedSet]
   );
   const wishlistProgress = useMemo(
-    () => getBattlePassProgressRequirements(wishlistRewards),
-    [wishlistRewards]
+    () => getBattlePassProgressRequirements(wishlistRewards, claimedSet),
+    [wishlistRewards, claimedSet]
   );
   const wishlistItems = useMemo(
     () => BATTLE_PASS_REWARDS.filter((reward) => wishlistSet.has(reward.id)),
     [wishlistSet]
   );
-  const tabs = ['modifiers', 'battle-pass', 'maps', 'achievements'];
+  const tabs = ['overview', 'modifiers', 'battle-pass', 'maps', 'achievements'];
 
   const toggleStoredItem = (id, values, setter, storageKey) => {
     const next = values.includes(id) ? values.filter((value) => value !== id) : [...values, id];
@@ -324,9 +250,7 @@ export default function KordBreachModule({ onViewChange }) {
     localStorage.setItem(storageKey, JSON.stringify(next));
   };
 
-  const getEffect = (modifier) => language === 'es'
-    ? SPANISH_EFFECTS[modifier.id] || modifier.effect
-    : modifier.effect;
+  const getEffect = (modifier) => t(`seasonPerks.effects.${modifier.id}`);
 
   const getRewardName = (reward) => language === 'es' ? reward.nameEs : reward.name;
 
@@ -356,19 +280,18 @@ export default function KordBreachModule({ onViewChange }) {
     .filter((modifier) => modifier.type === type)
     .map((modifier) => {
       const selected = selectedSet.has(modifier.id);
-      const disabled = !Number.isFinite(modifier.points);
       return (
         <button
           key={modifier.id}
           type="button"
           className={`kord-modifier kord-modifier--${type}${selected ? ' is-selected' : ''}`}
-          onClick={() => !disabled && toggleStoredItem(
+          onClick={() => toggleStoredItem(
             modifier.id,
             selectedModifiers,
             setSelectedModifiers,
             BUILD_STORAGE_KEY
           )}
-          disabled={disabled}
+          aria-pressed={selected}
         >
           <span className="kord-modifier__icon" aria-hidden="true">
             <img src={modifier.icon} alt="" />
@@ -380,45 +303,59 @@ export default function KordBreachModule({ onViewChange }) {
             </span>
             <span className="kord-modifier__effect">{getEffect(modifier)}</span>
           </span>
-          {selected && <span className="kord-modifier__selected">{copy.selected}</span>}
+          {selected && <span className="kord-modifier__selected">{t('seasonPerks.selected')}</span>}
         </button>
       );
     });
 
   return (
-    <main className="kord-page">
+    <main className={`kord-page${isOverview ? ' untar-overview' : ''}`}>
       <div className="kord-page__grid" aria-hidden="true" />
       <header className="kord-header">
         <div>
-          <span className="kord-eyebrow">{copy.eyebrow} · SEASON {SEASON.number}</span>
-          <h1>{SEASON.name}</h1>
-          <p>{copy.subtitle}</p>
+          {isOverview ? (
+            <>
+              <h1><img src="/images/untar-control/logo.webp" alt={SEASON.name} width="600" height="256" /></h1>
+              <p>{t('seasonOverview.intro')}</p>
+            </>
+          ) : (
+            <>
+              <span className="kord-eyebrow">{t('seasonPerks.eyebrow')} · {t('home.modules.untarControl.badge')}</span>
+              <h1>{SEASON.name}</h1>
+              {activeTab === 'modifiers' && <p>{t('seasonPerks.subtitle')}</p>}
+            </>
+          )}
         </div>
         <div className="kord-header__actions">
-          <span className={`kord-source${intel?.source === 'stale-cache' ? ' is-cached' : ''}`}>
-            <i />
-            {intel ? (intel.source === 'stale-cache' ? copy.cached : copy.live) : copy.loading}
-          </span>
-          <button type="button" onClick={() => onViewChange('home')}>{copy.back}</button>
+          {needsIntel && !intelError && (
+            <span className={`kord-source${intel?.source === 'stale-cache' ? ' is-cached' : ''}`}>
+              <i />
+              {intel ? (intel.source === 'stale-cache' ? copy.cached : copy.live) : copy.loading}
+            </span>
+          )}
+          <button type="button" onClick={() => onViewChange('home')}>{t('seasonPerks.back')}</button>
         </div>
       </header>
 
-      <nav className="kord-tabs" aria-label="KORD BREACH">
-        {tabs.map((tab, index) => (
+      <nav className="kord-tabs" aria-label={SEASON.name}>
+        {tabs.map((tab) => (
           <button
             key={tab}
             type="button"
             className={activeTab === tab ? 'is-active' : ''}
+            aria-current={activeTab === tab ? 'page' : undefined}
             onClick={() => setActiveTab(tab)}
           >
-            {copy.tabs[index]}
+            {t(`seasonPerks.${tab}`)}
           </button>
         ))}
       </nav>
 
+      {isOverview && <SeasonOverview onConfigure={() => setActiveTab('modifiers')} />}
+
       {activeTab === 'modifiers' && (
         <section className="kord-section">
-          <SectionHeading eyebrow="SEASON RULESET" title={copy.mandatoryPerks} body={copy.mandatoryPerksBody} />
+          <SectionHeading eyebrow={t('seasonPerks.rules')} title={t('seasonPerks.mandatoryPerks')} body={t('seasonPerks.mandatoryPerksBody')} />
 
           <div className="kord-global-grid">
             {GLOBAL_MODIFIERS.map((modifier) => (
@@ -427,7 +364,7 @@ export default function KordBreachModule({ onViewChange }) {
                   <img src={modifier.icon} alt="" />
                 </span>
                 <div>
-                  <small>{copy.mandatory}</small>
+                  <small>{t('seasonPerks.mandatory')}</small>
                   <h3>{modifier.name}</h3>
                   <p>{getEffect(modifier)}</p>
                 </div>
@@ -436,15 +373,15 @@ export default function KordBreachModule({ onViewChange }) {
           </div>
 
           <div className="kord-selectable-heading">
-            <SectionHeading eyebrow="PMC CONFIGURATION" title={copy.selectablePerks} body={copy.selectablePerksBody} />
+            <SectionHeading eyebrow={t('seasonPerks.configuration')} title={t('seasonPerks.selectablePerks')} body={t('seasonPerks.selectablePerksBody')} />
           </div>
 
           <div className={`kord-balance${balance >= 0 ? ' is-valid' : ' is-invalid'}`}>
             <div>
-              <span>{copy.balance}</span>
+              <span>{t('seasonPerks.balance')}</span>
               <strong>{balance > 0 ? `+${balance}` : balance}</strong>
             </div>
-            <p>{balance >= 0 ? copy.valid : copy.invalid}</p>
+            <p role="status">{balance >= 0 ? t('seasonPerks.valid') : t('seasonPerks.invalid')}</p>
             <button
               type="button"
               onClick={() => {
@@ -452,31 +389,31 @@ export default function KordBreachModule({ onViewChange }) {
                 localStorage.removeItem(BUILD_STORAGE_KEY);
               }}
             >
-              {copy.reset}
+              {t('seasonPerks.reset')}
             </button>
           </div>
 
-          <ModifierGroup title={copy.positive} count={PERSONAL_MODIFIERS.filter((item) => item.type === 'positive').length}>
+          <ModifierGroup title={t('seasonPerks.positive')} count={PERSONAL_MODIFIERS.filter((item) => item.type === 'positive').length}>
             {renderModifiers('positive')}
           </ModifierGroup>
-          <ModifierGroup title={copy.negative} count={PERSONAL_MODIFIERS.filter((item) => item.type === 'negative').length}>
+          <ModifierGroup title={t('seasonPerks.negative')} count={PERSONAL_MODIFIERS.filter((item) => item.type === 'negative').length}>
             {renderModifiers('negative')}
           </ModifierGroup>
 
           <a
             className="kord-wiki-attribution"
-            href="https://escapefromtarkov.fandom.com/wiki/Seasons"
+            href={SEASON.source}
             target="_blank"
             rel="noreferrer"
           >
-            {copy.wikiAttribution} ↗
+            {t('seasonPerks.wikiAttribution')} ↗
           </a>
         </section>
       )}
 
       {activeTab === 'battle-pass' && (
         <section className="kord-section">
-          <SectionHeading eyebrow="SEASON ONE · 12 PAGES" title={copy.battlePassTitle} body={copy.battlePassBody} />
+          <SectionHeading eyebrow="SEASON 02 · UNTAR CONTROL" title={copy.battlePassTitle} body={copy.battlePassBody} />
 
           <div className="kord-pass-stats">
             <article><span>{copy.rewards}</span><strong>{rewardCount}</strong></article>
@@ -484,6 +421,7 @@ export default function KordBreachModule({ onViewChange }) {
             <article><span>{copy.claimedRewards}</span><strong>{claimedSet.size}/{rewardCount}</strong></article>
           </div>
 
+          <p className="untar-pass-note">{t('seasonGuide.note')} <a href="https://tarkovkit.com/en/seasons/untar-control/battle-pass" target="_blank" rel="noreferrer">TarkovKit ↗</a></p>
           <section className="kord-pass-search" aria-label={copy.searchResults}>
             <input
               type="search"
@@ -600,9 +538,13 @@ export default function KordBreachModule({ onViewChange }) {
             ))}
           </nav>
 
+          {selectedPage > 1 && <p className="untar-pass-note">{t('seasonGuide.unlock', {
+            page: selectedPage - 1, needed: selectedBattlePassPage.required,
+            claimed: BATTLE_PASS_PAGES[selectedPage - 2].rewards.filter(r => claimedSet.has(r.id)).length
+          })}</p>}
           <div className="kord-pass-page-heading">
             <div>
-              <span>{copy.page} {selectedPage}/12</span>
+              <span>{copy.page} {selectedPage}/{BATTLE_PASS_PAGES.length}</span>
               <h3>{selectedBattlePassPage.rewards.length} {copy.rewards.toLowerCase()}</h3>
             </div>
             <div className="kord-pass-page-totals">
@@ -665,8 +607,8 @@ export default function KordBreachModule({ onViewChange }) {
                   <div className="kord-pass-reward__visual">
                     {reward.imageLink
                       ? <img src={reward.imageLink} alt="" loading="lazy" />
-                      : <span>{reward.type.slice(0, 3).toUpperCase()}</span>}
-                    <small>{reward.id.replace('overview-bp-', 'BP-')}</small>
+                      : <span>{reward.type === 'appearance' ? '◉' : reward.type === 'pose' ? '✧' : '▧'}</span>}
+                    <small>{reward.id.toUpperCase()}</small>
                   </div>
                   <div className="kord-pass-reward__body">
                     <span className="kord-pass-reward__type">{reward.type}</span>
@@ -766,34 +708,7 @@ export default function KordBreachModule({ onViewChange }) {
       )}
 
       {activeTab === 'achievements' && (
-        <section className="kord-section">
-          <SectionHeading eyebrow="SEASONAL RECORDS" title={copy.achievementsTitle} body={copy.achievementsBody} />
-          {intelError && !intel?.achievements?.length ? (
-            <div className="kord-empty">
-              <p>{copy.noAchievements}</p>
-              <button type="button" onClick={() => setRefreshKey((value) => value + 1)}>{copy.retry}</button>
-            </div>
-          ) : (
-            <div className="kord-achievement-grid">
-              {(intel?.achievements || []).map((achievement) => (
-                <article key={achievement.id} className="kord-achievement">
-                  <header className="kord-achievement__header">
-                    <span className="kord-achievement__icon">
-                      {achievement.imageLink && <img src={achievement.imageLink} alt="" loading="lazy" />}
-                    </span>
-                    <span className="kord-achievement__rarity">SEASONAL</span>
-                  </header>
-                  <h3>{achievement.name}</h3>
-                  <p>{achievement.description}</p>
-                  <footer>
-                    <span>{achievement.side?.toUpperCase()}</span>
-                    <strong>{formatPercent(achievement.playersCompletedPercent, language)}% COMPLETED</strong>
-                  </footer>
-                </article>
-              ))}
-            </div>
-          )}
-        </section>
+        <UntarAchievements selected={selectedSet} configure={() => setActiveTab('modifiers')} />
       )}
 
       {activeTab === 'maps' && (

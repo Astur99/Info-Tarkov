@@ -23,6 +23,239 @@
     "title": "Vorübergehende Störung der Datenwerkzeuge",
     "body": "Flea Market, Unterschlupf, Schlüsselsystem und Ballistiksimulator können unvollständige Daten anzeigen. Wir arbeiten aktiv an der Reparatur."
   },
+  "seasonOverview": {
+    "intro": "Die UN rücken in Tarkov ein. Erstelle deinen Saison-PMC, wähle Modifikatoren und erkunde den Bunker in Woods.",
+    "mission": "Gemeinschaftsaufgabe",
+    "fuel": "Treibstoff für Peacekeeper",
+    "market": "Das erste Treibstoffziel schaltet den Flohmarkt frei. Weitere Ziele lockern die Verkaufsbeschränkungen.",
+    "counter": "Offizieller Zähler",
+    "checked": "Letzte Abfrage",
+    "fuelLoading": "Abruf läuft…",
+    "fuelError": "Aktualisierung fehlgeschlagen",
+    "seasonal": "Saison-PvP",
+    "character": "Dein Saison-PMC",
+    "start": "Im zeitlich begrenzten PvP-Modus starten alle bei null. Der Saisoncharakter ist unabhängig vom normalen PMC.",
+    "faction": "Neue Fraktion · UNTAR",
+    "rules": "UN-Patrouillen, Scharfschützen und Spezialeinheiten greifen alle Scavs an. Als PMC wirst du zum Ziel, wenn du Einsatzregeln verletzt oder grundlos tötest.",
+    "exclusives": "Teilnehmer erhalten besondere Händlerangebote, exklusive Gegenstände und neue Erfolge für UNTAR Control.",
+    "setup": "Wähle deine Modifikatoren",
+    "global": "Global",
+    "globalBody": "Gelten für alle Saison-PMCs und kosten keine Punkte.",
+    "personal": "Persönlich",
+    "personalBody": "Kombiniere beim Erstellen deines PMC Vor- und Nachteile. Saison 2 bringt neue Optionen und angepasste Kosten.",
+    "random": "Zufällige Auswahl",
+    "randomBody": "Du kannst deine persönlichen Modifikatoren auch von Tarkov auswählen lassen.",
+    "configure": "PMC konfigurieren",
+    "pass": "Kostenloser Battle Pass",
+    "progress": "Der Fortschritt gilt für alle drei Modi. Sammle TerraGroup-Dokumente in Raids, um Stufen freizuschalten. Der Pass und Saisonaufgaben bieten exklusive Belohnungen.",
+    "rewards": "Saison- und Passbelohnungen",
+    "previous": "Vorherige Belohnungen",
+    "next": "Weitere Belohnungen",
+    "documents": "Geheimdokumente",
+    "universal": "Im Erweiterungszentrum gibt es universelle TerraGroup-Dokumente für TarCoins, um schneller voranzukommen.",
+    "archive": "Passarchiv",
+    "kord": "Dein Fortschritt bleibt nach Saisonende erhalten. Falls du KORD BREACH verpasst hast, kannst du mit TarCoins dauerhaften Zugang erwerben und ausstehende Belohnungen abholen.",
+    "woods": "Tief in Woods hat ein Kult aus PMC-Veteranen einen verlassenen Geheimbunker besetzt.",
+    "boss": "Der ehemalige GRU-Spezialsoldat führt den Kult an. Seine Anhänger schießen aus der Deckung, während er in den Wohnbereichen Jagd auf Eindringlinge macht.",
+    "source": "Offizielle Saisonseite",
+    "items": {
+      "dogtag": "UNTAR-Erkennungsmarke",
+      "plates": "Plattenkoffer",
+      "ammo": "Munitionskiste",
+      "top": "Oberteil {{set}}",
+      "pants": "Hose {{set}}",
+      "background": "UNTAR-Menühintergrund",
+      "tag": "UNTAR-Tag",
+      "hideout": "UNTAR-Deko fürs Versteck"
+    }
+  },
+  "seasonGuide": {
+    "tracking": "Fortschritt in diesem Browser markieren. Blau zeigt gewählte Modifikatoren.",
+    "with": "Mit Modifikatoren",
+    "without": "Keine Modifikatoren erforderlich",
+    "done": "Abgeschlossen",
+    "matches": "Passende Auswahl",
+    "note": "47 von 50 Kosten bekannt, insgesamt 466 Dokumente. 3 unbekannte Kosten fehlen in der Rechnung. Beispielbilder.",
+    "unlock": "Hol dir {{needed}} Belohnungen auf Seite {{page}}. Erhalten {{claimed}}.",
+    "raid": "Wer UNTAR-Absperrungen übertritt oder markierte Verstecke öffnet, gilt bis zum Raidende als feindlich und verliert die UNTAR-Ausgänge.",
+    "docs": "Jeder Spieler findet eigene Dokumente. Durchsuche auch tote Bots. Das Tageslimit für Dokumente gilt modusübergreifend.",
+    "guide": "Für The Guiding Hand kontaktiere die Hafengarnison während Tour per Gegensprechanlage und erreiche Jaeger-Stufe 2."
+  },
+  "untarAchievements": {
+    "speedrun": {
+      "name": "Speedrun",
+      "body": "Schließe das Kapitel The Ticket innerhalb von 30 Tagen ab, wobei der Modifikator Deadline ausgewählt ist"
+    },
+    "i-will-survive": {
+      "name": "Ich werde überleben",
+      "body": "Überstehe 200 Raids, während der Modifikator Schizo ausgewählt ist"
+    },
+    "i-like-your-funny-words": {
+      "name": "Mir gefallen deine lustigen Wörter",
+      "body": "Erreiche mit deinem Seasoncharakter Level 30, wobei der Modifikator Lose Zunge ausgewählt ist"
+    },
+    "finders-keepers": {
+      "name": "Wer’s findet, darf’s behalten",
+      "body": "Finde in einem Raid eine LEDX, eine Grafikkarte oder eine beliebige farbige Schlüsselkarte und stirb im selben Raid, während du einen gesicherten Behälter bei dir trägst und der Modifikator Erweiterter gesicherter Container ausgewählt ist"
+    },
+    "i-feel-quite-hungry": {
+      "name": "Ich habe ziemlichen Hunger",
+      "body": "Nimm alle Arten von Speisen und Getränken zu dir, wobei die folgenden Filter ausgewählt sind: Allergie, Diät"
+    },
+    "predator": {
+      "name": "Raubtier",
+      "body": "Finde und besiege nachts alle Bosse außer Wedge und Shadow of Tagilla, wobei der Modifikator Kaltblütig ausgewählt sein muss"
+    },
+    "resourceful": {
+      "name": "Einfallsreich",
+      "body": "Du musst mindestens 5 T H I C C-Koffer gleichzeitig in deinem Inventar haben, wobei der Modifikator Kleptomane ausgewählt sein muss"
+    },
+    "sniper-school-dropout": {
+      "name": "Scharfschützenausbildung abgebrochen",
+      "body": "Schalte 50 Ziele aus einer Entfernung von über 200 Metern mit Repetiergewehren aus, wobei die folgenden Modifikatoren ausgewählt sind: „Unsichere Zielgenauigkeit“, „Der Tarkov Schütze“"
+    },
+    "injured-hands": {
+      "name": "Verletzte Hände",
+      "body": "Erreiche mit deinem Seasoncharakter Level 30, wobei die folgenden Modifikatoren ausgewählt sind: Dreifingerig, Unsichere Zielgenauigkeit"
+    },
+    "arena-champion": {
+      "name": "Arena-Champion",
+      "body": "Rüste dein Versteck vollständig auf, schalte 1.000 Ziele bei Raids aus und erfülle alle Aufgaben von Ref während der Season, wobei die folgenden Modifikatoren ausgewählt sein müssen: Durchschnitt, Ref's Bauunternehmer"
+    },
+    "easy-start": {
+      "name": "Einfacher Einstieg",
+      "body": "Erreiche mit deinem Seasoncharakter Level 30, wobei die folgenden Modifikatoren ausgewählt sein müssen: Der Tarkov-Schütze, Tap Rack Roll, Schnelles Herstellen, Kleptoman, Herkules"
+    },
+    "fit-for-duty": {
+      "name": "Einsatzbereit",
+      "body": "Erhalte den Sicherheitscontainer Kappa über die Sammler-Aufgabe, wobei 5 der folgenden Modifikatoren ausgewählt sein müssen: Koagulopathie, Dreifingerig, Schizophrenie, Hämophilie, Osteoporose, Polydipsie, chronisches Erschöpfungssyndrom"
+    },
+    "lone-wolf": {
+      "name": "Einzelgänger",
+      "body": "Erhalte den Sicherheitscontainer Kappa über die Sammler-Aufgabe, wobei die folgenden Modifikatoren ausgewählt sein müssen: Schwergewicht, introvertiert, Tap Rack Roll, Herkules"
+    },
+    "a-seasons-journey": {
+      "name": "Eine Reise durch die Jahreszeiten",
+      "body": "Schließe das Kapitel The Ticket ab, wobei du mindestens 4 positive und mindestens 4 negative Modifikatoren auswählst"
+    },
+    "true-hardcore": {
+      "name": "Echter Hardcore",
+      "body": "Schließe das Kapitel The Ticket ab, ohne positive Modifikatoren auszuwählen, und wähle dabei die folgenden negativen Modifikatoren aus: Vom Niemand zum Helden, Keine Scav Läufe, Kein Flohmarkt, Beschädigter Sicherheitscontainer, Keine Reparaturen"
+    },
+    "keymaster": {
+      "name": "Schlüsselmeister",
+      "body": "Du hast 128 mechanische Schlüssel mit dem Status In einem Raid gefunden in deinem Inventar, wobei folgende Modifikatoren ausgewählt sind: Safeknacker, Schlossknacker"
+    },
+    "against-all-odds": {
+      "name": "Gegen alle Widrigkeiten",
+      "body": "Besitze gleichzeitig 20.000.000 RUB, 50.000 USD und 50.000 EUR, ohne den Händlern etwas anderes als Bitcoins zu verkaufen, wobei die folgenden Modifikatoren ausgewählt sind: Unglück, Straßensteuer, Kein Flohmarkt, Kleptomanie, Persönlichkeitsvakuum"
+    },
+    "rise-from-the-bottom": {
+      "name": "Der Aufstieg aus der Versenkung",
+      "body": "Erreiche einen Fence-Ruf von 6,0 oder höher, wobei die folgenden Modifikatoren ausgewählt sind: Keine Liebe von Fence, Vom Niemand zum Helden"
+    },
+    "hunter-of-justice": {
+      "name": "Jäger der Gerechtigkeit",
+      "body": "Schalte 100 UNTAR-Soldaten aus, während du UNTAR-Ausrüstung trägst"
+    },
+    "peace-market": {
+      "name": "Friedensmarkt",
+      "body": "Hilf Peacekeeper dabei, den Flohmarkt in Tarkov wieder zu eröffnen"
+    },
+    "benefit-of-the-doubt": {
+      "name": "Vertrauensvorschuss",
+      "body": "Beteilige dich an der Vorbereitung eines gemeinsamen Einsatzes von UNTAR und Emercom und schließe die Aufgabenreihe UNTAR Control ab"
+    }
+  },
+  "seasonPerks": {
+    "overview": "ÜBERBLICK",
+    "back": "ZUM MENÜ",
+    "eyebrow": "SAISONALE EINSATZZENTRALE",
+    "subtitle": "Plane deinen PMC für saisonales PvP und prüfe deinen Punktestand.",
+    "modifiers": "MODIFIKATOREN",
+    "battle-pass": "BATTLE PASS · S2",
+    "maps": "KARTEN · S1",
+    "achievements": "ERFOLGE",
+    "rules": "SAISONREGELN",
+    "mandatory": "PFLICHT",
+    "mandatoryPerks": "FESTE MODIFIKATOREN",
+    "mandatoryPerksBody": "Gelten automatisch nur im saisonalen PvP und kosten keine Punkte.",
+    "configuration": "PMC-KONFIGURATION",
+    "selectablePerks": "WÄHLBARE MODIFIKATOREN",
+    "selectablePerksBody": "Mit Nachteilen finanzierst du Vorteile. Der Saldo muss mindestens null sein.",
+    "balance": "SALDO",
+    "valid": "GENUG PUNKTE",
+    "invalid": "ZU WENIG PUNKTE",
+    "reset": "AUSWAHL ZURÜCKSETZEN",
+    "positive": "VORTEILE · KOSTEN PUNKTE",
+    "negative": "NACHTEILE · GEBEN PUNKTE",
+    "selected": "AUSGEWÄHLT",
+    "wikiAttribution": "Daten und Symbole nach Escape from Tarkov Wiki · CC BY-NC-SA",
+    "effects": {
+      "no-insurance": "Die normale Versicherung entfällt. Mit Peacekeeper’s Insurance kannst du Ausrüstung in Euro versichern.",
+      "supply-shortage": "Lebensmittel, medizinische Vorräte, große Rucksäcke und Sprengstoff sind knapp.",
+      "untar-control": "UN-Truppen kontrollieren Teile der Karten und greifen alle Scavs sowie PMCs an, die Regeln brechen.",
+      "peace-market": "Das erste Ziel von Reshaping the Market öffnet den Flohmarkt für alle. Weitere Ziele lockern die Verkaufsbeschränkungen.",
+      "tough-times": "Eingeschränkter Zugang zu Ausgängen. Zu Saisonbeginn ist die Wartezeit für Scav-Runden deutlich länger.",
+      "smart-pmcs": "Fertigkeiten steigen 25 % schneller.",
+      "hercules": "Stärke und Ausdauer starten auf Stufe 20.",
+      "thrombophilia": "Blutungsrisiko −100 %.",
+      "hypodipsia": "Flüssigkeitsverlust −50 %.",
+      "polyphagia": "Energieverbrauch −45 %.",
+      "sturdy-bones": "Risiko für Arm- und Beinbrüche −50 %, Fallschaden −30 %.",
+      "average": "Alle Fertigkeiten bleiben auf Stufe 30.",
+      "kappa-protocol": "Du startest mit dem sicheren Behälter Kappa.",
+      "prodigy": "Fertigkeiten steigen 20 % schneller.",
+      "lucky": "Das Glück ist mit den Mutigen.",
+      "heavyweight": "Bewegungstempo −5 %, Traglast +30 kg, Überlastungsgrenze +5 kg.",
+      "tap-rack-roll": "Fehlerbehebung startet auf Stufe 40. Störungen lassen sich ohne Waffeninspektion beheben.",
+      "friends-extract": "Pro PMC-Raid ist ein zusätzlicher Scav-Ausgang verfügbar, sofern die Karte welche hat.",
+      "introvert": "In Solo-Raids steigen Fertigkeiten 30 % schneller.",
+      "kleptomaniac": "Suche startet auf Stufe 40 und steigt doppelt so schnell.",
+      "lockpicker": "Mit einem Multitool kannst du Vorhängeschlösser an Türen und Behältern knacken.",
+      "advanced-hideout": "Mehrere Bereiche sind bereits gebaut, darunter Bitcoin-Farm, Fitnessraum und Scav-Kiste.",
+      "marathon-runner": "Arme und Beine verbrauchen 25 % weniger Ausdauer.",
+      "safecracker": "Schlüssel und Schlüsselkarten verlieren mit 40 % Wahrscheinlichkeit keine Nutzung.",
+      "bush-borne": "In der Vegetation gehst du 75 % leiser und ohne Tempoverlust.",
+      "juice-time": "Jede Menge Saft wirkt 240 s lang schmerzlindernd.",
+      "sailors-nostalgia": "Fischkonserven geben 600 s lang +1 Gesundheitsregeneration.",
+      "youth": "Energieverbrauch −20 %, Ausdauer für Arme und Beine +25 Punkte.",
+      "street-tax": "Einige Scavs zahlen dir wöchentlich viel Schutzgeld.",
+      "tarkov-shooter": "Repetiergewehre starten auf Stufe 51.",
+      "diet": "Du verbrauchst pro Nutzung halb so viel Essen oder Trinken.",
+      "sprinter": "Lauftempo +15 %.",
+      "cold-blooded": "Niedrigere Körpertemperatur macht dich im Raid für Wärmebildvisiere deutlich schwerer erkennbar.",
+      "fast-crafting": "Herstellung startet auf Stufe 40 und steigt doppelt so schnell.",
+      "peacekeepers-insurance": "Peacekeeper versichert deine Ausrüstung gegen Euro.",
+      "refs-builders": "Ausbau nur mit GP-Münzen und Lega-Medaillen. Für das Lager gelten die üblichen Anforderungen.",
+      "enhanced-secure-container": "Du startest mit Epsilon X. Der Inhalt behält auch nach dem Tod den Status „Im Raid gefunden“.",
+      "third-leg": "Bewegungstempo −2 %. Käufe und Tauschgeschäfte bei Therapist kosten 5 % weniger.",
+      "unlucky": "Pech kann manchmal schlimme Folgen haben.",
+      "coagulopathy": "Jede Blutung wird sofort zu einer starken Blutung.",
+      "three-fingered": "Beim Nachladen fällt dir mit 15 % Wahrscheinlichkeit ein Magazin herunter.",
+      "shaky-aim": "Nach mehr als 3 s Zielen treten Handzittern, Schmerzen und Tunnelblick auf.",
+      "extrovert": "In Solo-Raids steigen Fertigkeiten 30 % langsamer.",
+      "schizo": "Manchmal hörst du Geräusche, die es nicht gibt.",
+      "loose-tongue": "Dein PMC kann nach jeder Aktion etwas sagen.",
+      "no-scav-runs": "Keine Raids als Scav möglich.",
+      "no-repairs": "Händler reparieren deine Gegenstände nicht.",
+      "deadline": "Erreiche innerhalb von 30 Tagen ein beliebiges Ende oder dein Saisoncharakter wird zurückgesetzt.",
+      "zero-to-hero": "Du startest ohne Ausrüstung und Bonusgegenstände.",
+      "hemophilia": "Blutungsrisiko +70 %.",
+      "osteoporosis": "Risiko für Arm- und Beinbrüche und Fallschaden jeweils +50 %.",
+      "exhaustion": "Ausdauer für Arme und Beine −20 Punkte.",
+      "well-that-hurt": "Erste-Hilfe-Sets verbrauchen pro Anwendung 33 % mehr.",
+      "incompetent": "Nur andere Modifikatoren können deine Fertigkeiten erhöhen.",
+      "polydipsia": "Flüssigkeitsverlust +25 %.",
+      "chronic-fatigue": "Energieverbrauch +20 %.",
+      "personality-vacuum": "Charisma steigt nicht. Waren und Dienste kosten 50 % mehr. Tauschgeschäfte erfordern eine Einheit mehr.",
+      "dr-jekyll": "Frische Wunden bleiben bis zum Raidende bestehen.",
+      "allergic": "Bei der Erstellung erhältst du Allergien gegen vier zufällige Lebensmittel oder Medikamente.",
+      "broken-secure-container": "Im sicheren Behälter sind nur Geld, Schlüssel, Karten, Hundemarken, Stimulanzien, Spezialausrüstung, bestimmte Behälter, Papierkarten und Passdokumente erlaubt.",
+      "no-flea-market": "Kein Handel mit Spielern auf dem Flohmarkt.",
+      "no-love-from-fence": "Dein Ruf bei Fence startet bei −7,0."
+    }
+  },
   "home": {
     "serverStatus": "Serverstatus",
     "about": "ABOUT",
@@ -105,10 +338,10 @@
         "desc": "Alle Tarkov-, Event- und Arena-Erfolge mit Suche, Filtern und persönlicher Verfolgung.",
         "badge": "TARKOV · EVENTS · ARENA"
       },
-      "kordBreach": {
-        "title": "KORD BREACH",
-        "desc": "Einsatzzentrale für saisonale PMC-Modifikatoren, Dokumente, Erfolge und Battle Pass.",
-        "badge": "SAISON 01 · LOKALE VORSCHAU"
+      "untarControl": {
+        "title": "UNTAR CONTROL",
+        "desc": "UNTAR bereitet die Evakuierung aus Tarkov vor.",
+        "badge": "SEASON 02"
       },
       "trouble": {
         "title": "TROUBLESHOOTING",
@@ -2010,6 +2243,7 @@
     }
   },
   "storyModule": {
+    "tabs": {"chapters":"Kapitel","decisions":"Entscheidungen"},
     "title": "STORY DECISIONS",
     "subtitle": "Alle Routen, Entscheidungen und Punkte, an denen es kein Zurück mehr gibt, sollten Sie verfolgen, um die verschiedenen Tarkov-Enden der Geschichte zu erreichen.",
     "noReturn": "Punkt ohne Wiederkehr",

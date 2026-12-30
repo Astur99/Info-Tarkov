@@ -23,6 +23,239 @@
     "title": "Problema temporaneo degli strumenti dati",
     "body": "Flea Market, Rifugio, Sistema Chiavi e Simulatore Balistico potrebbero mostrare dati incompleti. Stiamo lavorando attivamente alla riparazione."
   },
+  "seasonOverview": {
+    "intro": "L’ONU prende posizione a Tarkov. Crea il tuo PMC stagionale, scegli i modificatori e scopri cosa nasconde il bunker di Woods.",
+    "mission": "Missione della community",
+    "fuel": "Carburante per Peacekeeper",
+    "market": "Il primo traguardo sblocca il mercato delle pulci. I successivi riducono le restrizioni di vendita.",
+    "counter": "Vedi il contatore ufficiale",
+    "checked": "Ultimo controllo",
+    "fuelLoading": "Caricamento…",
+    "fuelError": "Aggiornamento non riuscito",
+    "seasonal": "PvP stagionale",
+    "character": "Il tuo PMC stagionale",
+    "start": "In questa modalità PvP a tempo limitato, tutti ripartono da zero con un personaggio separato dal PMC abituale.",
+    "faction": "Nuova fazione · UNTAR",
+    "rules": "Pattuglie, cecchini e forze speciali dell’ONU attaccano tutti gli Scav. Come PMC diventi un bersaglio se violi le regole d’ingaggio o uccidi senza motivo.",
+    "exclusives": "I partecipanti hanno accesso a offerte dei mercanti, oggetti esclusivi e nuovi obiettivi di UNTAR Control.",
+    "setup": "Scegli i modificatori",
+    "global": "Globali",
+    "globalBody": "Valgono per tutti i PMC stagionali e non costano punti.",
+    "personal": "Personali",
+    "personalBody": "Combina vantaggi e svantaggi quando crei il PMC. La stagione 2 aggiunge nuove opzioni e ribilancia i costi.",
+    "random": "Selezione casuale",
+    "randomBody": "Puoi anche lasciare che Tarkov scelga per te i modificatori personali.",
+    "configure": "Configura il PMC",
+    "pass": "Pass battaglia gratuito",
+    "progress": "I progressi sono condivisi fra le tre modalità. Recupera i documenti TerraGroup nelle incursioni per salire di livello. Il pass e le missioni stagionali offrono ricompense esclusive.",
+    "rewards": "Ricompense stagionali e del pass",
+    "previous": "Ricompense precedenti",
+    "next": "Ricompense successive",
+    "documents": "Documenti segreti",
+    "universal": "Nel Centro espansioni puoi ottenere documenti universali TerraGroup con TarCoins per avanzare più in fretta.",
+    "archive": "Archivio dei pass",
+    "kord": "A fine stagione conservi i progressi. Se non hai sbloccato KORD BREACH, puoi acquistare l’accesso permanente con TarCoins e riscattare le ricompense rimanenti.",
+    "woods": "Nel cuore di Woods, una setta di veterani PMC ha occupato un bunker segreto abbandonato.",
+    "boss": "Questo ex soldato delle forze speciali del GRU guida la setta. I seguaci sparano al riparo mentre lui cerca gli intrusi negli alloggi.",
+    "source": "Pagina ufficiale della stagione",
+    "items": {
+      "dogtag": "Piastrina UNTAR",
+      "plates": "Cassa per piastre",
+      "ammo": "Cassa per munizioni",
+      "top": "Giacca {{set}}",
+      "pants": "Pantaloni {{set}}",
+      "background": "Sfondo del menu UNTAR",
+      "tag": "Etichetta UNTAR",
+      "hideout": "Decorazioni UNTAR del rifugio"
+    }
+  },
+  "seasonGuide": {
+    "tracking": "Progressi salvati nel browser. In blu i modificatori scelti.",
+    "with": "Con modificatori",
+    "without": "Nessun modificatore richiesto",
+    "done": "Completato",
+    "matches": "Selezione compatibile",
+    "note": "47 costi su 50 confermati, 466 documenti. I calcoli escludono i 3 costi ignoti. Immagini indicative.",
+    "unlock": "Riscatta {{needed}} premi a pagina {{page}}. Ottenuti {{claimed}}.",
+    "raid": "Superare i cordoni UNTAR o aprire le scorte contrassegnate ti rende ostile e blocca le estrazioni UNTAR fino a fine raid.",
+    "docs": "I documenti sono personali. Cerca anche sui bot uccisi. Il limite giornaliero dei documenti è condiviso fra le modalità.",
+    "guide": "Per iniziare The Guiding Hand, contatta la guarnigione del porto via interfono durante Tour e raggiungi il livello 2 con Jaeger."
+  },
+  "untarAchievements": {
+    "speedrun": {
+      "name": "Speedrun",
+      "body": "Complete The Ticket story chapter within 30 days with the Deadline modifier selected"
+    },
+    "i-will-survive": {
+      "name": "I Will Survive",
+      "body": "Survive 200 raids with the Schizo modifier selected"
+    },
+    "i-like-your-funny-words": {
+      "name": "I Like Your Funny Words",
+      "body": "Reach level 30 with your seasonal character with the Loose Tongue modifier selected"
+    },
+    "finders-keepers": {
+      "name": "Finders Keepers",
+      "body": "Find a LEDX, Graphics card, or any colored keycard in a raid and die in that same raid while carrying a secure container, with the Enhanced Secure Container modifier selected"
+    },
+    "i-feel-quite-hungry": {
+      "name": "I Feel Quite Hungry",
+      "body": "Consume every type of food and drink with the following modifiers selected: Allergic, Diet"
+    },
+    "predator": {
+      "name": "Predator",
+      "body": "Locate and neutralize all bosses except Wedge and Shadow of Tagilla at night-time with the Cold-Blooded modifier selected"
+    },
+    "resourceful": {
+      "name": "Resourceful",
+      "body": "Have at least 5 T H I C C cases in your inventory at the same time with the Kleptomaniac modifier selected"
+    },
+    "sniper-school-dropout": {
+      "name": "Sniper School Dropout",
+      "body": "Eliminate 50 targets with bolt-action rifles from over 200 meters away with the following modifiers selected: Shaky Aim, The Tarkov Shooter"
+    },
+    "injured-hands": {
+      "name": "Injured Hands",
+      "body": "Reach level 30 with your seasonal character with the following modifiers selected: Three-Fingered, Shaky Aim"
+    },
+    "arena-champion": {
+      "name": "Arena Champion",
+      "body": "Fully upgrade your Hideout, eliminate 1,000 targets in raids, and complete all of Ref's tasks during the season with the following modifiers selected: Average, Ref's Builders"
+    },
+    "easy-start": {
+      "name": "Easy Start",
+      "body": "Reach level 30 with your seasonal character with the following modifiers selected: The Tarkov Shooter, Tap Rack Roll, Fast Crafting, Kleptomaniac, Hercules"
+    },
+    "fit-for-duty": {
+      "name": "Fit for Duty",
+      "body": "Obtain Secure Container Kappa through the Collector task with any 5 of the following modifiers selected: Coagulopathy, Three-Fingered, Schizo, Hemophilia, Osteoporosis, Polydipsia, Chronic Fatigue Syndrome"
+    },
+    "lone-wolf": {
+      "name": "Lone Wolf",
+      "body": "Obtain Secure Container Kappa through the Collector task with the following modifiers selected: Heavyweight, Introvert, Tap Rack Roll, Hercules"
+    },
+    "a-seasons-journey": {
+      "name": "A Season's Journey",
+      "body": "Complete The Ticket story chapter with at least 4 positive and at least 4 negative modifiers selected"
+    },
+    "true-hardcore": {
+      "name": "True Hardcore",
+      "body": "Complete The Ticket story chapter with zero positive modifiers selected and the following negative modifiers selected: Zero to Hero, No Scav Runs, No Flea Market, Broken Secure Container, No Repairs"
+    },
+    "keymaster": {
+      "name": "Keymaster",
+      "body": "Have 128 mechanical keys with Found in Raid status in your stash with the following modifiers selected: Safecracker, Lockpicker"
+    },
+    "against-all-odds": {
+      "name": "Against All Odds",
+      "body": "Have 20,000,000 RUB, 50,000 USD, and 50,000 EUR simultaneously without selling anything to traders except Bitcoins, with the following modifiers selected: Unlucky, Street Tax, No Flea Market, Kleptomaniac, Personality Vacuum"
+    },
+    "rise-from-the-bottom": {
+      "name": "Rise from the Bottom",
+      "body": "Reach 6.0 or higher Fence reputation with the following modifiers selected: No Love from Fence, Zero to Hero"
+    },
+    "hunter-of-justice": {
+      "name": "Hunter of Justice",
+      "body": "Eliminate 100 UNTAR soldiers while wearing UNTAR gear"
+    },
+    "peace-market": {
+      "name": "Peace Market",
+      "body": "Assist Peacekeeper in reopening the Flea Market in Tarkov"
+    },
+    "benefit-of-the-doubt": {
+      "name": "Benefit of the Doubt",
+      "body": "Take part in preparing a joint UNTAR and Emercom operation and complete the UNTAR Control task line"
+    }
+  },
+  "seasonPerks": {
+    "overview": "PRESENTAZIONE",
+    "back": "TORNA AL MENU",
+    "eyebrow": "CENTRO OPERATIVO STAGIONALE",
+    "subtitle": "Configura il PMC per il PvP stagionale e controlla i punti disponibili.",
+    "modifiers": "MODIFICATORI",
+    "battle-pass": "PASS BATTAGLIA · S2",
+    "maps": "MAPPE · S1",
+    "achievements": "OBIETTIVI",
+    "rules": "REGOLE STAGIONALI",
+    "mandatory": "OBBLIGATORIO",
+    "mandatoryPerks": "MODIFICATORI OBBLIGATORI",
+    "mandatoryPerksBody": "Attivi automaticamente solo nel PvP stagionale, senza costo in punti.",
+    "configuration": "CONFIGURAZIONE PMC",
+    "selectablePerks": "MODIFICATORI SELEZIONABILI",
+    "selectablePerksBody": "Scegli svantaggi per finanziare i vantaggi. Il saldo deve essere almeno zero.",
+    "balance": "SALDO",
+    "valid": "PUNTI SUFFICIENTI",
+    "invalid": "PUNTI INSUFFICIENTI",
+    "reset": "AZZERA SELEZIONE",
+    "positive": "VANTAGGI · COSTANO PUNTI",
+    "negative": "SVANTAGGI · DANNO PUNTI",
+    "selected": "SELEZIONATO",
+    "wikiAttribution": "Dati e icone adattati da Escape from Tarkov Wiki · CC BY-NC-SA",
+    "effects": {
+      "no-insurance": "Assicurazione standard disattivata. Con Peacekeeper’s Insurance puoi assicurare l’equipaggiamento in euro.",
+      "supply-shortage": "Scarseggiano cibo, forniture mediche, zaini grandi ed esplosivi.",
+      "untar-control": "Le truppe ONU controllano alcune zone e attaccano tutti gli Scav e i PMC che violano le regole.",
+      "peace-market": "Il primo obiettivo di Reshaping the Market apre il mercatino a tutti. I successivi riducono le restrizioni di vendita.",
+      "tough-times": "Accesso limitato alle estrazioni. A inizio stagione l’attesa tra i raid da Scav aumenta notevolmente.",
+      "smart-pmcs": "Le abilità progrediscono il 25% più velocemente.",
+      "hercules": "Forza e Resistenza partono dal livello 20.",
+      "thrombophilia": "Probabilità di sanguinamento ridotta del 100%.",
+      "hypodipsia": "L’idratazione cala il 50% più lentamente.",
+      "polyphagia": "L’energia cala il 45% più lentamente.",
+      "sturdy-bones": "Rischio di fratture agli arti −50%, danni da caduta −30%.",
+      "average": "Tutte le abilità restano al livello 30.",
+      "kappa-protocol": "Inizi con il contenitore sicuro Kappa.",
+      "prodigy": "Le abilità progrediscono il 20% più velocemente.",
+      "lucky": "La fortuna aiuta gli audaci.",
+      "heavyweight": "Velocità −5%, carico massimo +30 kg, soglia di sovraccarico +5 kg.",
+      "tap-rack-roll": "Risoluzione dei problemi al livello 40. Puoi risolvere i malfunzionamenti senza ispezionare l’arma.",
+      "friends-extract": "Un’estrazione Scav extra per raid da PMC, se presente sulla mappa.",
+      "introvert": "Nei raid in solitaria le abilità progrediscono il 30% più velocemente.",
+      "kleptomaniac": "Ricerca parte dal livello 40 e avanza al doppio della velocità.",
+      "lockpicker": "Puoi scassinare i lucchetti di porte e contenitori con un multiuso.",
+      "advanced-hideout": "Vari moduli del rifugio sono già costruiti, tra cui farm di Bitcoin, palestra e cassa Scav.",
+      "marathon-runner": "Braccia e gambe consumano il 25% di stamina in meno.",
+      "safecracker": "Chiavi meccaniche e tessere hanno il 40% di probabilità di non consumarsi all’uso.",
+      "bush-borne": "Camminare tra la vegetazione fa il 75% di rumore in meno e non rallenta.",
+      "juice-time": "Anche un sorso di succo dà l’effetto antidolorifico per 240 s.",
+      "sailors-nostalgia": "Il pesce in scatola dà +1 alla rigenerazione della salute per 600 s.",
+      "youth": "Consumo di energia −20%, stamina di braccia e gambe +25 punti.",
+      "street-tax": "Ogni settimana alcuni Scav ti pagano una grossa somma per la protezione.",
+      "tarkov-shooter": "Fucili a otturatore manuale parte dal livello 51.",
+      "diet": "Ogni utilizzo consuma metà del cibo o della bevanda.",
+      "sprinter": "Velocità di corsa +15%.",
+      "cold-blooded": "In raid la temperatura corporea più bassa ti rende molto meno visibile ai mirini termici.",
+      "fast-crafting": "Creazione parte dal livello 40 e avanza al doppio della velocità.",
+      "peacekeepers-insurance": "Peacekeeper assicura il tuo equipaggiamento in euro.",
+      "refs-builders": "Costruisci solo con monete GP e medaglie Lega. Il deposito mantiene i requisiti normali.",
+      "enhanced-secure-container": "Inizi con Epsilon X. Il contenuto resta «Trovato in raid» anche se muori.",
+      "third-leg": "Velocità −2%. Acquisti e baratti da Therapist costano il 5% in meno.",
+      "unlucky": "A volte la sfortuna ha gravi conseguenze.",
+      "coagulopathy": "Ogni sanguinamento diventa subito un’emorragia grave.",
+      "three-fingered": "Probabilità del 15% di far cadere un caricatore durante la ricarica.",
+      "shaky-aim": "Mirare per oltre 3 s provoca tremore alle mani, dolore e visione a tunnel.",
+      "extrovert": "Nei raid in solitaria le abilità progrediscono il 30% più lentamente.",
+      "schizo": "A volte senti rumori inesistenti.",
+      "loose-tongue": "Il tuo PMC può parlare dopo qualsiasi azione.",
+      "no-scav-runs": "Non puoi giocare come Scav.",
+      "no-repairs": "I mercanti non riparano i tuoi oggetti.",
+      "deadline": "Raggiungi un finale entro 30 giorni o il personaggio stagionale verrà azzerato.",
+      "zero-to-hero": "Inizi senza equipaggiamento né oggetti bonus.",
+      "hemophilia": "Probabilità di sanguinamento +70%.",
+      "osteoporosis": "Rischio di fratture agli arti e danni da caduta +50%.",
+      "exhaustion": "Stamina di braccia e gambe −20 punti.",
+      "well-that-hurt": "Ogni uso del kit medico consuma il 33% di risorse in più.",
+      "incompetent": "Puoi aumentare le abilità solo con altri modificatori.",
+      "polydipsia": "L’idratazione cala il 25% più velocemente.",
+      "chronic-fatigue": "Consumo di energia +20%.",
+      "personality-vacuum": "Carisma non aumenta. Articoli e servizi costano il 50% in più. I baratti richiedono un’unità in più.",
+      "dr-jekyll": "Lo stato Ferita fresca dura fino alla fine del raid.",
+      "allergic": "Alla creazione diventi allergico a 4 provviste o medicinali casuali.",
+      "broken-secure-container": "Contenitore sicuro limitato a denaro, chiavi, tessere, piastrine, stimolanti, equipaggiamento speciale, alcune custodie, mappe cartacee e documenti del pass.",
+      "no-flea-market": "Non puoi commerciare con altri giocatori al mercatino.",
+      "no-love-from-fence": "La reputazione iniziale con Fence è −7,0."
+    }
+  },
   "home": {
     "serverStatus": "Stato del server",
     "about": "ABOUT",
@@ -105,10 +338,10 @@
         "desc": "Tutti gli obiettivi di Tarkov, degli eventi e di Arena con ricerca, filtri e tracciamento personale.",
         "badge": "TARKOV · EVENTI · ARENA"
       },
-      "kordBreach": {
-        "title": "KORD BREACH",
-        "desc": "Centro operativo PMC stagionale per modificatori, documenti, obiettivi e Battle Pass.",
-        "badge": "STAGIONE 01 · ANTEPRIMA LOCALE"
+      "untarControl": {
+        "title": "UNTAR CONTROL",
+        "desc": "UNTAR prepara l'evacuazione di Tarkov.",
+        "badge": "SEASON 02"
       },
       "trouble": {
         "title": "TROUBLESHOOTING",
@@ -2004,6 +2237,7 @@
     }
   },
   "storyModule": {
+    "tabs": {"chapters":"Capitoli","decisions":"Decisioni"},
     "title": "STORY DECISIONS",
     "subtitle": "Tutti i percorsi, le decisioni e i punti di non ritorno che dovresti seguire per raggiungere i diversi finali della storia Tarkov.",
     "noReturn": "Punto di non ritorno",

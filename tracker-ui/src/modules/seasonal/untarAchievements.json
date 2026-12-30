@@ -1,0 +1,168 @@
+[
+  {
+    "slug": "speedrun",
+    "mods": [
+      "deadline"
+    ],
+    "id": "6b1575494ee02bd85f35cd86"
+  },
+  {
+    "slug": "i-will-survive",
+    "mods": [
+      "schizo"
+    ],
+    "id": "6b1575494ee02bd85f35cd8a"
+  },
+  {
+    "slug": "i-like-your-funny-words",
+    "mods": [
+      "loose-tongue"
+    ],
+    "id": "6b1575494ee02bd85f35cd8e"
+  },
+  {
+    "slug": "finders-keepers",
+    "mods": [
+      "enhanced-secure-container"
+    ],
+    "id": "6b1575494ee02bd85f35cd92"
+  },
+  {
+    "slug": "i-feel-quite-hungry",
+    "mods": [
+      "allergic",
+      "diet"
+    ],
+    "id": "6b1575494ee02bd85f35cda0"
+  },
+  {
+    "slug": "predator",
+    "mods": [
+      "cold-blooded"
+    ],
+    "id": "6b1575494ee02bd85f35cd98"
+  },
+  {
+    "slug": "resourceful",
+    "mods": [
+      "kleptomaniac"
+    ],
+    "id": "6b1575494ee02bd85f35cda6"
+  },
+  {
+    "slug": "sniper-school-dropout",
+    "mods": [
+      "shaky-aim",
+      "tarkov-shooter"
+    ],
+    "id": "6b1575494ee02bd85f35cda8"
+  },
+  {
+    "slug": "injured-hands",
+    "mods": [
+      "three-fingered",
+      "shaky-aim"
+    ],
+    "id": "6b1575494ee02bd85f35cd9c"
+  },
+  {
+    "slug": "arena-champion",
+    "mods": [
+      "average",
+      "refs-builders"
+    ],
+    "id": "6b1575494ee02bd85f35cd90"
+  },
+  {
+    "slug": "easy-start",
+    "mods": [
+      "tarkov-shooter",
+      "tap-rack-roll",
+      "fast-crafting",
+      "kleptomaniac",
+      "hercules"
+    ],
+    "id": "6b1575494ee02bd85f35cda4"
+  },
+  {
+    "slug": "fit-for-duty",
+    "mods": [
+      "coagulopathy",
+      "three-fingered",
+      "schizo",
+      "hemophilia",
+      "osteoporosis",
+      "polydipsia",
+      "chronic-fatigue"
+    ],
+    "id": "6b1575494ee02bd85f35cda2"
+  },
+  {
+    "slug": "lone-wolf",
+    "mods": [
+      "heavyweight",
+      "introvert",
+      "tap-rack-roll",
+      "hercules"
+    ],
+    "id": "6b1575494ee02bd85f35cd9a"
+  },
+  {
+    "slug": "a-seasons-journey",
+    "mods": [],
+    "id": "6b1575494ee02bd85f35cd9e"
+  },
+  {
+    "slug": "true-hardcore",
+    "mods": [
+      "zero-to-hero",
+      "no-scav-runs",
+      "no-flea-market",
+      "broken-secure-container",
+      "no-repairs"
+    ],
+    "id": "6b1575494ee02bd85f35cd88"
+  },
+  {
+    "slug": "keymaster",
+    "mods": [
+      "safecracker",
+      "lockpicker"
+    ],
+    "id": "6b1575494ee02bd85f35cd94"
+  },
+  {
+    "slug": "against-all-odds",
+    "mods": [
+      "unlucky",
+      "street-tax",
+      "no-flea-market",
+      "kleptomaniac",
+      "personality-vacuum"
+    ],
+    "id": "6b1575494ee02bd85f35cdaa"
+  },
+  {
+    "slug": "rise-from-the-bottom",
+    "mods": [
+      "no-love-from-fence",
+      "zero-to-hero"
+    ],
+    "id": "6b1575494ee02bd85f35cd8c"
+  },
+  {
+    "slug": "hunter-of-justice",
+    "mods": [],
+    "id": "6b1575494ee02bd85f35cd96"
+  },
+  {
+    "slug": "peace-market",
+    "mods": [],
+    "id": "6b1c23cb341daf1f62100fa1"
+  },
+  {
+    "slug": "benefit-of-the-doubt",
+    "mods": [],
+    "id": "6b1c23cb341daf1f62100fa4"
+  }
+]

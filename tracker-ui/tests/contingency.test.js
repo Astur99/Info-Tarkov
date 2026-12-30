@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
 import { parseProfileCatalog } from '../netlify/functions/lib/static-items-catalog.js';
 import {
   clearServerStatusCache,
@@ -123,130 +124,54 @@ test('Seasonal PVP is normalized as an independent playable JSON mode', () => {
   assert.equal(getTarkovJsonGameMode('PVP'), 'regular');
 });
 
-test('KORD BREACH modifier builds require a non-negative point balance', () => {
-  assert.equal(calculateModifierBalance(['street-tax']), -1);
-  assert.equal(calculateModifierBalance(['street-tax', 'third-leg']), 0);
-  assert.equal(calculateModifierBalance(['kappa-protocol', 'no-flea-market']), -2);
+test('UNTAR Control counts each selected personal modifier once at its Season 2 value', () => {
+  assert.equal(calculateModifierBalance(['street-tax']), -2);
+  assert.equal(calculateModifierBalance(['street-tax', 'third-leg']), -1);
+  assert.equal(calculateModifierBalance(['kappa-protocol', 'no-flea-market']), 0);
+  assert.equal(calculateModifierBalance(['deadline']), 3);
+  assert.equal(calculateModifierBalance(['heavyweight', 'heavyweight', 'no-love-from-fence', 'handyman']), 0);
 });
 
-test('KORD BREACH exposes the complete current perk catalog with local icons', () => {
+test('UNTAR Control has a complete catalog with local icons and localized effects', () => {
   assert.equal(GLOBAL_MODIFIERS.length, 6);
-  assert.equal(PERSONAL_MODIFIERS.filter((modifier) => modifier.type === 'positive').length, 19);
-  assert.equal(PERSONAL_MODIFIERS.filter((modifier) => modifier.type === 'negative').length, 14);
-  assert.equal(
-    [...GLOBAL_MODIFIERS, ...PERSONAL_MODIFIERS].every((modifier) => modifier.icon.endsWith('.webp')),
-    true
-  );
+  assert.equal(PERSONAL_MODIFIERS.filter((modifier) => modifier.type === 'positive').length, 31);
+  assert.equal(PERSONAL_MODIFIERS.filter((modifier) => modifier.type === 'negative').length, 25);
+  const catalog = [...GLOBAL_MODIFIERS, ...PERSONAL_MODIFIERS];
+  const ids = new Set(catalog.map(({ id }) => id));
+  assert.equal(ids.size, catalog.length);
+  for (const { icon } of catalog) {
+    assert.ok(existsSync(new URL(`../public${icon}`, import.meta.url)), icon);
+  }
+  for (const language of ['es', 'en', 'de', 'fr', 'it', 'ru']) {
+    const file = new URL(`../src/i18n/locales/${language}.json`, import.meta.url);
+    const { effects } = JSON.parse(readFileSync(file, 'utf8')).seasonPerks;
+    assert.deepEqual(new Set(Object.keys(effects)), ids, language);
+    for (const id of ids) assert.ok(effects[id].trim(), `${language}: ${id}`);
+  }
 });
 
-test('KORD BREACH tracks every Battle Pass document type without duplicate ids', () => {
-  assert.equal(BATTLE_PASS_DOCUMENTS.length, 9);
-  assert.equal(new Set(BATTLE_PASS_DOCUMENTS.map((document) => document.id)).size, 9);
-  assert.equal(BATTLE_PASS_DOCUMENTS.filter((document) => document.wildcard).length, 1);
+test('UNTAR pass covers 50 rewards and accounts for known costs only', () => {
+  assert.equal(BATTLE_PASS_PAGES.length, 11);
+  assert.equal(BATTLE_PASS_REWARDS.length, 50);
+  for (const reward of BATTLE_PASS_REWARDS) assert.ok(existsSync('public' + reward.imageLink), reward.id);
+  assert.equal(new Set(BATTLE_PASS_REWARDS.map(r=>r.id)).size, 50);
+  assert.equal(new Set(BATTLE_PASS_DOCUMENTS.map(d=>d.id)).size, 9);
+  assert.deepEqual(BATTLE_PASS_REWARDS.filter(r=>!r.verifiedRequirements).map(r=>r.id), ['bp-009','bp-028','bp-033']);
+  const plan = getBattlePassProgressRequirements(BATTLE_PASS_REWARDS.map(r=>r.id));
+  assert.equal(plan.knownTotal, 466);
+  assert.deepEqual(BATTLE_PASS_DOCUMENTS.map(d=>plan.totals.find(t=>t.documentId===d.id)?.count || 0), [60,50,69,71,52,55,55,54,0]);
+  assert.equal(searchBattlePassRewards({query:'FAMAS'})[0].page, 6);
+  assert.ok(searchBattlePassRewards({tag:'dogtags'}).some(r=>getBattlePassRewardTags(r).includes('dogtags')));
 });
 
-test('KORD BREACH Battle Pass keeps all 12 pages and validated document costs consistent', () => {
-  const documentIds = new Set(BATTLE_PASS_DOCUMENTS.map((document) => document.id));
-  const verifiedRewards = BATTLE_PASS_REWARDS.filter((reward) => reward.verifiedRequirements);
-
-  assert.equal(BATTLE_PASS_PAGES.length, 12);
-  assert.equal(BATTLE_PASS_REWARDS.length, 53);
-  assert.equal(new Set(BATTLE_PASS_REWARDS.map((reward) => reward.id)).size, 53);
-  assert.equal(BATTLE_PASS_REWARDS.every((reward) => Boolean(reward.imageLink)), true);
-  assert.equal(BATTLE_PASS_REWARDS.filter((reward) => !reward.nameVerified).length, 0);
-  assert.deepEqual(
-    BATTLE_PASS_REWARDS.find((reward) => reward.id === 'overview-bp-005'),
-    {
-      id: 'overview-bp-005',
-      page: 1,
-      position: 5,
-      name: 'Black Wood Ceiling',
-      nameEs: 'Techo de madera negra',
-      type: 'hideout customization',
-    requirements: [
-      { documentId: '6a31824878450ec91c0ea1ae', count: 2 },
-      { documentId: '6a3181f178450ec91c0ea1aa', count: 2 },
-      { documentId: '6a3182dc6cd8de21cf0a3a7d', count: 1 }
-    ],
-      imageLink: '/images/kord-breach/battle-pass/season-one-background.webp',
-      nameVerified: true,
-    verifiedRequirements: true
-    }
-  );
-  const correctedRewards = Object.fromEntries(
-    ['007', '009', '013', '025', '026', '027', '047'].map((number) => {
-      const id = `overview-bp-${number}`;
-      return [id, BATTLE_PASS_REWARDS.find((reward) => reward.id === id)];
-    })
-  );
-  assert.equal(correctedRewards['overview-bp-007'].name, 'Red Hawaii');
-  assert.deepEqual(
-    {
-      name: correctedRewards['overview-bp-009'].name,
-      type: correctedRewards['overview-bp-009'].type,
-      imageLink: correctedRewards['overview-bp-009'].imageLink
-    },
-    {
-      name: 'Scorpion Target',
-      type: 'hideout customization',
-      imageLink: '/images/kord-breach/battle-pass/scorpion-target.webp'
-    }
-  );
-  assert.deepEqual(
-    {
-      name: correctedRewards['overview-bp-013'].name,
-      type: correctedRewards['overview-bp-013'].type,
-      nameVerified: correctedRewards['overview-bp-013'].nameVerified
-    },
-    { name: 'Black Herringbone', type: 'hideout customization', nameVerified: true }
-  );
-  assert.deepEqual(correctedRewards['overview-bp-025'].requirements.map(({ count }) => count), [3, 2, 2]);
-  assert.deepEqual(correctedRewards['overview-bp-026'].requirements.map(({ count }) => count), [4, 4, 3, 2]);
-  assert.deepEqual(correctedRewards['overview-bp-027'].requirements.map(({ count }) => count), [4, 3, 3, 2]);
-  assert.equal(
-    correctedRewards['overview-bp-047'].imageLink,
-    '/images/kord-breach/battle-pass/dogtag-bitten.webp'
-  );
-  assert.equal(verifiedRewards.length, 53);
-  assert.equal(
-    verifiedRewards.every((reward) => reward.requirements.every(
-      ({ documentId, count }) => documentIds.has(documentId) && Number.isInteger(count) && count > 0
-    )),
-    true
-  );
-});
-
-test('KORD BREACH Battle Pass search resolves names, common aliases and category tags', () => {
-  const exactResult = searchBattlePassRewards({ query: 'Scorpion Target' });
-  const clothingResults = searchBattlePassRewards({ query: 'ropa' });
-  const dogtagResults = searchBattlePassRewards({ tag: 'dogtags' });
-  const tarcoinResults = searchBattlePassRewards({ query: 'tarcoins' });
-
-  assert.equal(exactResult[0].id, 'overview-bp-009');
-  assert.equal(exactResult[0].page, 2);
-  assert.equal(clothingResults.length > 0, true);
-  assert.equal(
-    clothingResults.every((reward) => getBattlePassRewardTags(reward).includes('clothing')),
-    true
-  );
-  assert.equal(dogtagResults.every((reward) => reward.type === 'dogtag'), true);
-  assert.equal(tarcoinResults.every((reward) => reward.type === 'currency'), true);
-});
-
-test('KORD BREACH cumulative wishlist totals share the route to its furthest reward', () => {
-  const earlierPlan = getBattlePassProgressRequirements(['overview-bp-025']);
-  const laterPlan = getBattlePassProgressRequirements(['overview-bp-047']);
-  const combinedPlan = getBattlePassProgressRequirements([
-    'overview-bp-025',
-    'overview-bp-047'
-  ]);
-
-  assert.equal(earlierPlan.furthestReward.id, 'overview-bp-025');
-  assert.equal(combinedPlan.furthestReward.id, 'overview-bp-047');
-  assert.deepEqual(combinedPlan.totals, laterPlan.totals);
-  assert.equal(combinedPlan.knownTotal, laterPlan.knownTotal);
-  assert.equal(laterPlan.knownTotal > earlierPlan.knownTotal, true);
-  assert.equal(combinedPlan.unverifiedRewards.length, 0);
+test('UNTAR achievements reference available perks and have translations', () => {
+  const records = JSON.parse(readFileSync(new URL('../src/modules/seasonal/untarAchievements.json', import.meta.url)));
+  assert.equal(new Set(records.map(r=>r.id)).size, 21);
+  for (const {mods} of records) for (const key of mods) assert.ok(PERSONAL_MODIFIERS.some(m=>m.id===key),key);
+  for (const lang of ['es','en','fr','it','de','ru']) {
+    const data = JSON.parse(readFileSync(new URL('../src/i18n/locales/'+lang+'.json',import.meta.url)));
+    for (const {slug} of records) assert.ok(data.untarAchievements[slug]?.body,slug);
+  }
 });
 
 test('achievement archive separates Tarkov, events, Seasonal and Arena catalogs', () => {
