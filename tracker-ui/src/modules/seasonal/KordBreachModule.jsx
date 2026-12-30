@@ -421,7 +421,7 @@ export default function SeasonalModule({ onViewChange }) {
             <article><span>{copy.claimedRewards}</span><strong>{claimedSet.size}/{rewardCount}</strong></article>
           </div>
 
-          <p className="untar-pass-note">{t('seasonGuide.note')} <a href="https://tarkovkit.com/en/seasons/untar-control/battle-pass" target="_blank" rel="noreferrer">TarkovKit ↗</a></p>
+          <p className="untar-pass-note">{t('seasonGuide.note')} <a href="https://tarkovkit.com/en/seasons/untar-control/battle-pass" target="_blank" rel="noreferrer">TarkovKit ↗</a> · © Battlestate Games</p>
           <section className="kord-pass-search" aria-label={copy.searchResults}>
             <input
               type="search"
@@ -605,9 +605,7 @@ export default function SeasonalModule({ onViewChange }) {
                   onClick={() => selectBattlePassReward(reward)}
                 >
                   <div className="kord-pass-reward__visual">
-                    {reward.imageLink
-                      ? <img src={reward.imageLink} alt="" loading="lazy" />
-                      : <span>{reward.type === 'appearance' ? '◉' : reward.type === 'pose' ? '✧' : '▧'}</span>}
+                    <img src={reward.imageLink} alt="" loading="lazy" width="560" height="380" />
                     <small>{reward.id.toUpperCase()}</small>
                   </div>
                   <div className="kord-pass-reward__body">

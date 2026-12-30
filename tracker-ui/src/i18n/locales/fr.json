@@ -75,7 +75,7 @@
     "without": "Sans modificateurs requis",
     "done": "Terminé",
     "matches": "Sélection compatible",
-    "note": "47 coûts sur 50 connus, soit 466 documents. Les calculs excluent les 3 coûts inconnus. Images indicatives.",
+    "note": "47 coûts sur 50 connus, soit 466 documents. Les calculs excluent les 3 coûts inconnus.",
     "unlock": "Obtenez {{needed}} récompenses à la page {{page}}. Déjà obtenues {{claimed}}.",
     "raid": "Franchir les cordons de l’UNTAR ou ouvrir ses caches signalées vous rend hostile et bloque ses sorties pour le reste du raid.",
     "docs": "Les documents sont individuels. Fouillez aussi les bots morts. Le plafond quotidien de documents en raid est commun aux modes.",

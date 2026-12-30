@@ -75,7 +75,7 @@
     "without": "No modifiers required",
     "done": "Completed",
     "matches": "Matching selection",
-    "note": "47 of 50 costs confirmed, totalling 466 documents. Estimates exclude 3 unknown costs. Illustrative images.",
+    "note": "47 of 50 costs confirmed, totalling 466 documents. Estimates exclude 3 unknown costs.",
     "unlock": "Claim {{needed}} rewards on page {{page}} to unlock this page. Claimed {{claimed}}.",
     "raid": "Crossing UNTAR cordons or opening marked caches makes you hostile and locks UNTAR extracts for the rest of the raid.",
     "docs": "Each player has their own document spawns. Check dead bots too. The daily raid document cap is shared across modes.",

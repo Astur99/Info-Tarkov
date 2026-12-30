@@ -562,7 +562,8 @@
 .kord-pass-reward.is-selected { border-color: rgba(213, 183, 95, 0.82); box-shadow: 0 0 0 1px rgba(213,183,95,0.12); }
 
 .kord-pass-reward__visual {
-  height: clamp(220px, 18vw, 270px);
+  width: 100%;
+  aspect-ratio: 560 / 380;
   display: grid;
   place-items: center;
   position: relative;
@@ -574,14 +575,6 @@
     linear-gradient(135deg, rgba(17, 25, 21, 0.9), rgba(7, 9, 8, 0.95));
 }
 
-.kord-pass-reward__visual::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
-  background-size: 26px 26px;
-}
 
 .kord-pass-reward__visual img {
   position: absolute;
@@ -592,8 +585,7 @@
   object-fit: contain;
   object-position: center;
 }
-.kord-pass-reward__visual > span { color: rgba(196, 173, 118, 0.6); font-size: 2.6rem; font-weight: 900; letter-spacing: 4px; }
-.kord-pass-reward__visual small { position: absolute; left: 0.75rem; bottom: 0.55rem; z-index: 2; color: #708077; font-size: 0.58rem; font-weight: 900; letter-spacing: 1px; }
+.kord-pass-reward__visual small { position: absolute; left: 0.75rem; bottom: 0.55rem; z-index: 2; color: #eff7ff; background: #09151ee0; padding: 3px 6px; font-size: 0.58rem; font-weight: 900; letter-spacing: 1px; }
 
 .kord-pass-reward__body { flex: 1; display: flex; flex-direction: column; padding: 1rem; }
 .kord-pass-reward__type { color: #b49a62; font-size: 0.58rem; font-weight: 900; letter-spacing: 1.2px; text-transform: uppercase; }

@@ -153,6 +153,7 @@ test('UNTAR Control has a complete catalog with local icons and localized effect
 test('UNTAR pass covers 50 rewards and accounts for known costs only', () => {
   assert.equal(BATTLE_PASS_PAGES.length, 11);
   assert.equal(BATTLE_PASS_REWARDS.length, 50);
+  assert.equal(new Set(BATTLE_PASS_REWARDS.map(r => r.imageLink)).size, 50);
   for (const reward of BATTLE_PASS_REWARDS) assert.ok(existsSync('public' + reward.imageLink), reward.id);
   assert.equal(new Set(BATTLE_PASS_REWARDS.map(r=>r.id)).size, 50);
   assert.equal(new Set(BATTLE_PASS_DOCUMENTS.map(d=>d.id)).size, 9);
