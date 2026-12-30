@@ -12,17 +12,33 @@ export function parseLiters(template) {
   return liters;
 }
 
-async function readCounter() {
+export async function readCounter() {
   const response = await fetch(source, { headers: { Accept: 'application/json', 'User-Agent': 'InfoTarkov/1.7 (+https://infotarkov.com)' }, signal: AbortSignal.timeout(8000) });
   if (!response.ok) throw new Error('HTTP ' + response.status);
   const { template } = await response.json();
   return { liters: parseLiters(template), checkedAt: Date.now() };
 }
 
+export function validateReading(data, now = Date.now()) {
+  if (!Number.isSafeInteger(data?.liters) || data.liters < 0 ||
+      !Number.isSafeInteger(data.checkedAt) || data.checkedAt <= 0 ||
+      data.checkedAt > now + 60000) throw new Error('Invalid fuel reading');
+  return { liters: data.liters, checkedAt: data.checkedAt };
+}
+
+async function latestReading() {
+  const url = 'https://raw.githubusercontent.com/Astur99/Info-Tarkov/untar-fuel-data/reading.json';
+  const response = await fetch(url, { signal: AbortSignal.timeout(6000) });
+  if (!response.ok) throw new Error('HTTP ' + response.status);
+  const reading = validateReading(await response.json());
+  if (Date.now() - reading.checkedAt < 15 * 60000) return reading;
+  return readCounter().catch(() => reading);
+}
+
 export default async function fuel(request) {
   if (request.method !== 'GET') return new Response(null, { status: 405, headers: { Allow: 'GET' } });
   try {
-    pending ??= readCounter().finally(() => { pending = undefined; });
+    pending ??= latestReading().finally(() => { pending = undefined; });
     return Response.json(await pending, { headers: {
       'Cache-Control': 'no-store',
       'Netlify-CDN-Cache-Control': 'public, s-maxage=30'

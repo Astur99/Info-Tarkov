@@ -99,7 +99,7 @@ function RewardGallery() {
   );
 }
 
-const fuelSnapshot = {"liters":1643282,"checkedAt":1798635762928};
+const fuelSnapshot = {"liters":1643676,"checkedAt":1798635847318};
 
 function FuelCounter() {
   const { t, i18n } = useTranslation(undefined, { keyPrefix: 'seasonOverview' });
@@ -121,8 +121,8 @@ function FuelCounter() {
         if (!Number.isSafeInteger(data.liters) || data.liters < 0 ||
             !Number.isFinite(new Date(data.checkedAt).getTime())) throw new Error('Invalid reading');
         if (active) {
-          setReading(data);
-          setFailed(false);
+          setReading(previous => previous?.checkedAt > data.checkedAt ? previous : data);
+          setFailed(Date.now() - data.checkedAt > 15 * 60000);
         }
       } catch {
         if (active) {
