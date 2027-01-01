@@ -1,3 +1,5 @@
+import PerkPlanner from './PerkPlanner';
+import { cleanPlan } from './perkRules.js';
 import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { loadSeasonalIntel } from './seasonalApi';
@@ -178,12 +180,35 @@ function SeasonView({ onViewChange, archive }) {
       ? 'Se suman las recompensas hasta la última elegida y se descuentan las reclamadas.'
       : 'Includes all rewards through the last selection, excluding claimed rewards.'
   } : base;
-  const [activeTab, setActiveTab] = useState(archive ? 'battle-pass' : 'overview');
+  const [incoming] = useState(() => archive ? null : new URLSearchParams(window.location.search).get('plan'));
+  const [shared, setShared] = useState(incoming !== null);
+  const [activeTab, setActiveTab] = useState(archive ? 'battle-pass' : shared ? 'modifiers' : 'overview');
   const isOverview = activeTab === 'overview';
   const needsIntel = !archive && activeTab === 'battle-pass';
   const [intel, setIntel] = useState(null);
   const [intelError, setIntelError] = useState('');
-  const [selectedModifiers, setSelectedModifiers] = useState(() => readStoredList(BUILD_STORAGE_KEY));
+  const [initial] = useState(() => {
+    const stored = readStoredList(BUILD_STORAGE_KEY);
+    if (archive) return { ids: stored, skipped: [] };
+    return cleanPlan(incoming === null ? stored : incoming.split(',').filter(Boolean));
+  });
+  const [selectedModifiers, setSelectedModifiers] = useState(initial.ids);
+  const [skipped, setSkipped] = useState(initial.skipped);
+  function changePlan(next) {
+    const plan = cleanPlan(next);
+    setSkipped(plan.skipped);
+    setSelectedModifiers(plan.ids);
+    try {
+      localStorage.setItem(BUILD_STORAGE_KEY, JSON.stringify(plan.ids));
+      if (shared) {
+        const url = new URL(window.location.href);
+        url.searchParams.delete('plan');
+        window.history.replaceState(window.history.state, '', url);
+        setShared(false);
+      }
+      return true;
+    } catch { return false; }
+  }
   const [trackedDocuments, setTrackedDocuments] = useState(() => readStoredList(DOCUMENT_STORAGE_KEY));
   const [claimedRewards, setClaimedRewards] = useState(() => readStoredList(REWARD_STORAGE_KEY));
   const [wishlistRewards, setWishlistRewards] = useState(() => readStoredList(WISHLIST_STORAGE_KEY));
@@ -274,7 +299,7 @@ function SeasonView({ onViewChange, archive }) {
     localStorage.setItem(storageKey, JSON.stringify(next));
   };
 
-  const getEffect = (modifier) => t(`seasonPerks.effects.${modifier.id}`);
+  const getEffect = (modifier) => archive ? modifier.effect : t(`seasonPerks.effects.${modifier.id}`);
 
   const getRewardName = (reward) => language === 'es' ? reward.nameEs : reward.name;
 
@@ -422,6 +447,8 @@ function SeasonView({ onViewChange, archive }) {
             <SectionHeading eyebrow={t('seasonPerks.configuration')} title={t('seasonPerks.selectablePerks')} body={t('seasonPerks.selectablePerksBody')} />
           </div>
 
+          {!archive ? <PerkPlanner selected={selectedSet} change={changePlan} shared={shared} skipped={skipped}
+            showAchievements={() => setActiveTab('achievements')} /> : <>
           <div className={`kord-balance${balance >= 0 ? ' is-valid' : ' is-invalid'}`}>
             <div>
               <span>{t('seasonPerks.balance')}</span>
@@ -445,6 +472,7 @@ function SeasonView({ onViewChange, archive }) {
           <ModifierGroup title={t('seasonPerks.negative')} count={PERSONAL_MODIFIERS.filter((item) => item.type === 'negative').length}>
             {renderModifiers('negative')}
           </ModifierGroup>
+          </>}
 
           <a
             className="kord-wiki-attribution"

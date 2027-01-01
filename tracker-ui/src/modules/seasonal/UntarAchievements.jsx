@@ -1,3 +1,4 @@
+import { progress } from './perkRules.js';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import records from './untarAchievements.json';
@@ -35,7 +36,6 @@ export default function UntarAchievements({ selected, configure }) {
     try { return new Set(JSON.parse(localStorage.getItem(storageKey) || '[]')); }
     catch { return new Set(); }
   });
-  const positives = PERSONAL_MODIFIERS.filter(p => p.type === 'positive' && selected.has(p.id)).length;
   function toggle(id) {
     const next = new Set(done);
     if (next.has(id)) next.delete(id);
@@ -53,9 +53,7 @@ export default function UntarAchievements({ selected, configure }) {
         <h3>{t(required ? 'seasonGuide.with' : 'seasonGuide.without')} · {group.length}</h3>
         <div className="kord-achievement-grid">
           {group.map(({ slug, mods, id }) => {
-            const count = mods.filter(key => selected.has(key)).length;
-            const matches = slug === 'a-seasons-journey' ? positives >= 4 && selected.size - positives >= 4
-              : count >= (slug === 'fit-for-duty' ? 5 : mods.length) && (slug !== 'true-hardcore' || !positives);
+            const { matches } = progress({ slug, mods }, selected);
             return <article key={id} className="kord-achievement">
               <header className="kord-achievement__header">
                 <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#83caff" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true"><path d={symbols[slug]} /></svg>
@@ -65,7 +63,7 @@ export default function UntarAchievements({ selected, configure }) {
               <p>{t('untarAchievements.' + slug + '.body')}</p>
               {required && <div className="untar-conditions">
                 {mods.map(key => <span key={key} className={selected.has(key) ? 'picked' : ''}>
-                  {selected.has(key) && '✓ '}{perks.get(key).name}
+                  {selected.has(key) && '✓ '}{t('planner.names.' + key, { defaultValue: perks.get(key).name })}
                 </span>)}
                 {matches && <strong>✓ {t('seasonGuide.matches')}</strong>}
               </div>}
